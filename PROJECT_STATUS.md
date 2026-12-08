@@ -4,6 +4,7 @@
 **Current phase:** Phase 3 in progress.
 **Completed milestone:** Phase 3.1 Mood Check-In.
 **Verified implementation commit:** 55a2137 — feat: add ephemeral mood check-in.
+**Latest branch commit:** b81356b — docs: record Phase 3.1 validation.
 **Branch:** feature/phase-3.1-mood-checkin.
 **Working tree:** the milestone is committed; the pre-existing untracked AGENTS.md remains untouched and excluded.
 
@@ -15,7 +16,7 @@
 - The task and world-state schemas, reward rules, and import/recovery paths are unchanged.
 - Baseline suite before implementation: 385 passed, 0 failed.
 - Focused Phase 3.1 suite: 6 passed, 0 failed.
-- Full post-change suite: 391 passed, 0 failed, 0 skipped.
+- Full post-change suite: 391 passed, 0 failed, 0 skipped; re-run on 2026-12-08 also passed.
 - Staged diff whitespace check passed before commit.
 - Browser verification: blocked. Browser policy rejected the local file URL (allowed protocols: http and https) and explicitly disallowed alternate routes; no workaround was attempted.
 - Codex CLI 0.174.0-alpha.17 launches, but its command runner reported: Failed to create unified exec process: app runtime provisioning service is unavailable; refusing helper fallback. The CLI process exited 0 while its attempted shell command exited -1 and the requested task failed. No configuration or permission settings were changed.

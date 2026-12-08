@@ -1,7 +1,8 @@
 # Minetodo Project Roadmap
 
 **Verified:** 2026-12-08
-**Current verified HEAD:** `c7050ee` on `main` (`origin/main`)
+**Phase 3.1 baseline:** c7050ee on main (origin/main)
+**Current verified branch:** feature/phase-3.1-mood-checkin at b81356be6ac33ed48735ef0e9da9a82370192678
 **Scope:** Phases 0–8 from the project handoff, reconciled against the checked-in implementation, tests, Git history, README, PRD, architecture guide, and current AGENTS.md.
 
 Status terms: **Complete** means supported by implementation and regression evidence; **Partially complete** means meaningful pieces exist but the roadmap scope is unfinished; **Not started** means no implementation for that phase’s future scope; **Needs clarification** means requirements or acceptance criteria are not yet defined. “Blocked” is reserved for an external dependency preventing otherwise-defined work.
@@ -34,7 +35,7 @@ Status terms: **Complete** means supported by implementation and regression evid
 
 **Implemented:** browser-run static shell, vanilla HTML/CSS/JavaScript, UMD modules, local-first operation, and dependency-free Node tests.
 **Dependencies:** none.
-**Evidence:** README run instructions and architecture script-order/UMD sections; all 385 tests pass at this audit.
+**Evidence:** README run instructions and architecture script-order/UMD sections; the current full suite passes: 391 passed, 0 failed, 0 skipped (re-run 2026-12-08).
 **Acceptance:** the existing app runs from the documented static entry point; source remains compatible with the project’s no-build constraints.
 
 ### Phase 1 — Task Engine — Complete
