@@ -2,22 +2,23 @@
 
 **Audit date:** 2026-12-08
 **Current phase:** Phase 3 in progress.
-**Current milestone:** Phase 3.1 Mood Check-In — implementation and automated validation complete; browser review is blocked by policy; local commit pending.
-**Latest verified commit:** c7050ee — docs: complete Phase 2.8 product and architecture documentation.
-**Branch:** feature/phase-3.1-mood-checkin, created from the verified main baseline.
-**Working tree:** includes pre-existing untracked AGENTS.md and Phase 3.1 changes. No commit or push has been made yet.
+**Completed milestone:** Phase 3.1 Mood Check-In.
+**Verified implementation commit:** 55a2137 — feat: add ephemeral mood check-in.
+**Branch:** feature/phase-3.1-mood-checkin.
+**Working tree:** the milestone is committed; the pre-existing untracked AGENTS.md remains untouched and excluded.
 
 ## Verification
 
 - Repository root: C:/Users/Dell/Desktop/Resume_projects/cozyquest-mvp.
 - main and the local origin/main ref resolved to c7050eed660fd6b9b545a8fe63a8cc62e5c326c0 at milestone start.
-- The task and world-state schemas, reward rules, and import/recovery paths are unchanged by Phase 3.1.
+- Phase 3.1 branch was created from that verified baseline.
+- The task and world-state schemas, reward rules, and import/recovery paths are unchanged.
 - Baseline suite before implementation: 385 passed, 0 failed.
 - Focused Phase 3.1 suite: 6 passed, 0 failed.
 - Full post-change suite: 391 passed, 0 failed, 0 skipped.
-- Browser verification: blocked. The browser policy rejected the local file URL (allowed protocols: http and https) and explicitly disallowed alternate browser routes; no workaround was attempted.
+- Staged diff whitespace check passed before commit.
+- Browser verification: blocked. Browser policy rejected the local file URL (allowed protocols: http and https) and explicitly disallowed alternate routes; no workaround was attempted.
 - Codex CLI 0.174.0-alpha.17 launches, but its command runner reported: Failed to create unified exec process: app runtime provisioning service is unavailable; refusing helper fallback. The CLI process exited 0 while its attempted shell command exited -1 and the requested task failed. No configuration or permission settings were changed.
-- Staged diff whitespace check: pending final restage.
 
 ## Completed before Phase 3.1
 
@@ -40,19 +41,19 @@
 ## Current implementation summary
 
 - Phases 0, 1 and 2.1–2.8 are complete.
-- Phase 3.1 implementation is complete and automated tests pass; manual browser verification remains blocked.
+- Phase 3.1 implementation and automated validation are complete; manual browser verification remains blocked.
 - Persistent mood history and its retention, deletion, backup/export and ownership behavior remain undecided.
 - Other later phase scope is recorded in PROJECT_ROADMAP.md.
 
 ## Next steps
 
-1. Finish staged diff review and whitespace validation.
-2. Commit the reviewed Phase 3.1 milestone locally; do not push or merge.
-3. Resume browser verification only when an allowed surface can open the local app without bypassing the browser policy.
-4. For any future mood history, first define data lifecycle and privacy requirements.
+1. Revisit the browser check only when an allowed browser surface can open the local app without bypassing policy.
+2. Define data lifecycle and privacy requirements before implementing persistent mood history.
+3. Continue with other roadmap work only when its requirements and acceptance criteria are clear.
 
 ## Git and handoff notes
 
-- No user data, secrets or browser-local app data were accessed.
+- Commit 55a2137 is local and unpushed.
 - No GitHub push, merge, branch deletion, deployment or external service changes were made.
+- No user data, secrets or browser-local app data were accessed.
 - The old local master branch remains untouched and unmerged.

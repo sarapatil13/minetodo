@@ -11,7 +11,7 @@
 
 ## Current verified state
 
-- Phase 3.1 Mood Check-In is the approved direction and is implemented on branch feature/phase-3.1-mood-checkin, created from main at c7050ee.
+- Phase 3.1 Mood Check-In is committed locally as 55a2137 on branch feature/phase-3.1-mood-checkin, created from main at c7050ee.
 - The check-in offers five labels. The current selection is in page memory only and clears on reload; no free text, saved history, analytics, reward or backup changes are included.
 - Persistent mood history and its retention, deletion, export and data-ownership behavior remain a product/privacy decision.
 - Existing untracked AGENTS.md was preserved and excluded from staging.
@@ -20,4 +20,4 @@
 
 ## Next action after Phase 3.1
 
-Finish the staged diff review and whitespace check, then commit locally without pushing or merging. Revisit the manual browser check only when an allowed browser surface can open the local app without bypassing policy. Continue with other roadmap work only when requirements and acceptance criteria are clear. Persistent mood history needs lifecycle/privacy decisions before implementation.
+No additional implementation milestone has sufficiently specific approved acceptance criteria in the current roadmap. Continue with requirements work when a milestone has a clear scope. Persistent mood history needs lifecycle/privacy decisions before implementation. Revisit manual browser verification only when an allowed surface can open the local app without bypassing policy.
