@@ -1,6 +1,6 @@
 # Minetodo and CozyQuest — Architecture and Developer Guide
 
-This document explains how the Phase 2.8 implementation fits together and where changes are safe. It describes the code as it exists at baseline `77a8227`. Product behavior is summarized in [README.md](README.md) and specified in [PRODUCT_REQUIREMENTS.md](PRODUCT_REQUIREMENTS.md).
+This document explains how the Phase 2.8 implementation fits together and where changes are safe. It describes the code as it exists at baseline `c7050ee`. Product behavior is summarized in [README.md](README.md) and specified in [PRODUCT_REQUIREMENTS.md](PRODUCT_REQUIREMENTS.md).
 
 The application is a local-first static page. There is no server, build output, package manifest, framework, ES module graph or backend API. `index.html` loads classic scripts in dependency order; `app.js` wires those modules to one persistent DOM shell.
 
@@ -60,6 +60,7 @@ src/stateCommit.js
 src/calendar.js
 src/focusTimer.js
 src/flowers.js
+src/moodCheckin.js
 app.js
 ```
 
@@ -69,7 +70,7 @@ Important order constraints:
 - `src/world/content.js` loads before the public world adapter.
 - `src/worldState.js` loads before `src/world/decorations.js`, `src/stateCommit.js` and `app.js`.
 - `src/progressionConfig.js` loads before world progression and `app.js`.
-- `src/calendar.js`, `src/focusTimer.js` and `src/flowers.js` load before `app.js`.
+- `src/calendar.js`, `src/focusTimer.js`, `src/flowers.js` and `src/moodCheckin.js` load before `app.js`.
 - `src/transfer.js` is loaded before `src/worldState.js` on purpose: it resolves the world validator lazily at export/import time instead of at script evaluation time.
 - `app.js` is always last.
 
@@ -89,6 +90,7 @@ A test in `tests/app-shell.test.js` checks that every script is loaded exactly o
 | `src/calendar.js` | Pure local-date month cells, date keys, task/date counts |
 | `src/focusTimer.js` | Pure timestamp-based timer state with injectable clock |
 | `src/flowers.js` | Pure deterministic decorative flower assignment |
+| `src/moodCheckin.js` | Pure in-memory mood choice state; no storage or side effects |
 
 ### Persistence and world orchestration
 
@@ -253,7 +255,12 @@ Render discipline in `app.js`:
 - `render()` calls `renderStats()`, `renderCalendar()`, `renderTasks()`, `renderBiomeControls()` and `renderDecorationControls()`.
 - Calendar selection calls only `renderCalendar()` and `renderTasks()`.
 - The focus interval calls only `updateFocusUI()`; it never calls `render()` or rebuilds the task list.
-- Bloom IDs are consumed by the next `renderTasks()`, so unrelated renders do not replay animations.
+- Bloom IDs are consumed by the next renderTasks(), so unrelated renders do not replay animations.
+- Mood selection is in-memory UI state. The mood module has no DOM, storage, timer or listener access; the app updates only the mood widget when a choice changes.
+
+### Phase 3.1 Mood Check-In
+
+src/moodCheckin.js exposes five frozen labels and immutable helpers to create and update the current selection. app.js owns the selection for the page lifetime and renders it in the persistent dashboard shell. A reload starts with no selection. Mood state is excluded from the task/world commit path and backup format; adding history requires a separate retention, deletion and export decision.
 
 ## 9. Persistence and recovery
 
@@ -334,7 +341,7 @@ node --test
 
 There is no test framework dependency and no browser automation. The suite is organized by concern under `tests/`:
 
-- **Pure logic:** rewards, invariants, tasks, storage, transfer, state commits, calendar, timer, flowers, unlocks, world geometry and progression.
+- **Pure logic:** rewards, invariants, tasks, storage, transfer, state commits, calendar, timer, ephemeral mood selection, flowers, unlocks, world geometry and progression.
 - **Contract tests:** read `index.html`, `styles.css` and `app.js` as text to assert script order, required IDs, CSS hooks, listener counts and render-discipline constraints.
 - **VM-based tests:** execute small extracted functions with injected globals to check routing, growth announcements and date handling.
 - **Failure-injection tests:** use fake `localStorage`-like stores that can fail reads, writes, backups and rollbacks.
@@ -354,6 +361,7 @@ When adding tests, keep them hermetic: no network, no real credentials, no live 
 6. One hashchange listener, one focus interval, one delegated document click listener for world controls, and one owned canvas controller at a time.
 7. Malformed persisted data is quarantined; a failed commit either rolls back or leaves a recovery marker.
 8. Flowers are decorative only and never become currency, inventory or collection scoring.
+9. Phase 3.1 mood selection stays in page memory; it is not persisted or exported.
 
 ### Safe extension pattern for a new UMD module
 

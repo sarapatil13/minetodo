@@ -1,6 +1,6 @@
 # Minetodo and CozyQuest — Product Requirements Document
 
-**Status:** Living PRD — Phase 2.8 implemented and documented; baseline `77a8227`
+**Status:** Phase 2.8 baseline `c7050ee`; Phase 3.1 Mood Check-In implemented
 **Product direction:** Cozy, game-inspired productivity and self-care companion
 **Platform:** Responsive, local-first web app; no backend required
 
@@ -37,6 +37,7 @@ This remains a product hypothesis. It should be validated with conversations abo
 - All / To do / Completed filters, with optional calendar-date filtering.
 - Monthly task calendar with month navigation, today and task-date markers, quick add and a clear-filter control.
 - Pomodoro and custom focus timers with in-widget feedback.
+- Mood check-in with five nonjudgmental choices, held in page memory only.
 - Decorative flowers beside completed task titles.
 - JSON export/import, local backup keys and recovery handling.
 
@@ -52,7 +53,7 @@ This remains a product hypothesis. It should be validated with conversations abo
 
 ### Explicitly not implemented
 
-Accounts, cloud sync, friend visits or collaborative worlds, voice input, automatic recurrence, AI suggestions, analytics, mood/journal/breathing/self-care workflows, companion interactions, shop/spending economy, crafting, object rotation, full map editor, real-time 3D movement, flower inventory/collection scoring and competitive mechanics.
+Accounts, cloud sync, friend visits or collaborative worlds, voice input, automatic recurrence, AI suggestions, analytics, saved mood history, journaling/reflection, breathing/relaxation and other dedicated self-care workflows, companion interactions, shop/spending economy, crafting, object rotation, full map editor, real-time 3D movement, flower inventory/collection scoring and competitive mechanics.
 
 Task types named **Daily habit** and **Recurring task** are labels only. No automatic recurrence engine or recurring calendar generation exists.
 
@@ -157,7 +158,16 @@ Flowers are decorative only and never enter the reward calculation.
 - The app owns one 250 ms interval. It updates timer DOM only and is cleared on pause, reset, completion and `pagehide`; `pageshow` resynchronizes the UI from the timer model.
 - Timer state is memory-only. Completion feedback stays in the widget and awards no XP, coins, resources or rewards.
 
-## 10. CozyQuest
+## 10. Mood Check-In (Phase 3.1)
+
+- The dashboard presents five nonjudgmental choices: Very low, Low, Okay, Good and Great.
+- A user may change the current selection at any time. The latest selection is held in page memory and cleared on reload or close.
+- The check-in has no free-text field, saved history, localStorage key, export/import field, analytics event or reward.
+- Feedback is brief and non-prescriptive. The check-in is not a clinical assessment or treatment.
+- Buttons expose selection with aria-pressed; the choice group is labelled and feedback uses a polite live region.
+- This scope deliberately avoids persistence. A future mood-history feature requires a separate product/privacy decision covering retention, deletion, backup/export and data ownership.
+
+## 11. CozyQuest
 
 ### World structure
 
@@ -189,7 +199,7 @@ The five biomes are Meadow Haven (always), Whispering Forest (10 lifetime comple
 
 A valid v1 world delta is deterministically migrated into the v2 meadow bucket: legacy placements become owned instances plus placements with stable derived IDs, while moves, removals, terrain, names, timestamps, salts and references are preserved. Migration is side-effect free until an explicit save or commit, and the v1 key is never rewritten or deleted.
 
-## 11. Persistence, backup and recovery
+## 12. Persistence, backup and recovery
 
 | Key | Responsibility |
 |---|---|
@@ -211,7 +221,7 @@ Export produces a JSON envelope with app name, schema version, timestamp, task s
 
 No credentials or sensitive personal data belong in source control. Browser-local task data should not be committed.
 
-## 12. Quality and testing
+## 13. Quality and testing
 
 Run the complete hermetic suite from the repository root:
 
@@ -223,7 +233,7 @@ Automated coverage includes the 12-combination reward matrix, formulas, invarian
 
 Browser regression is manual: task CRUD and reload, filters, calendar and quick add, focus lifecycle, repeated CozyQuest entry/exit, canvas controls, decoration actions, reset, export/import, responsive widths, keyboard focus and reduced motion.
 
-## 13. Historical implementation decisions
+## 14. Historical implementation decisions
 
 These decisions remain in force unless explicitly revised:
 
@@ -236,7 +246,7 @@ These decisions remain in force unless explicitly revised:
 - **Phase 2.7:** world state v2 separates catalog definitions, owned instances and placements; unlock descriptors are typed and never evaluated as strings.
 - **Phase 2.8:** the dashboard became the default workspace; calendar, focus and flower modules are pure UMD modules; CozyQuest gained a shared-shell identity; responsive polish covered laptop through narrow mobile; the stabilization commit tightened date validation, growth announcements, focus restoration, world-import migration and recovery gating.
 
-## 14. Acceptance criteria
+## 15. Acceptance criteria
 
 1. A user can add, edit, complete, reopen and delete a task, and valid changes survive reload.
 2. Every priority combination awards the documented XP, coins and resource exactly once.
@@ -248,8 +258,9 @@ These decisions remain in force unless explicitly revised:
 8. Malformed localStorage data is quarantined without corrupting the other domain.
 9. Exports/imports validate before writing and keep pre-existing backups limited to three per domain.
 10. `node --test` passes after any change.
+11. Phase 3.1 offers five choices, supports replacing a choice, is keyboard/screen-reader accessible, awards no rewards, and stores no mood information outside page memory.
 
-## 15. Roadmap and open decisions
+## 16. Roadmap and open decisions
 
 These are later stages, not commitments in the current product:
 
@@ -262,6 +273,6 @@ These are later stages, not commitments in the current product:
 
 Open decisions include the future companion, voice-input provider, native mobile client, social permissions and whether to enlarge the fixed biome/catalog sets.
 
-## 16. Git discipline for contributors
+## 17. Git discipline for contributors
 
 Work on one focused branch at a time, run the test suite, inspect the full diff and keep commits meaningful. Keep `main` stable, tag verified milestones, and avoid secrets, credentials or real personal task data in commits. Review before merging, and do not rewrite shared history after a push. See [ARCHITECTURE.md](ARCHITECTURE.md) for safe extension boundaries and [README.md](README.md) for commands.

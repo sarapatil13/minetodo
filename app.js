@@ -15,6 +15,7 @@ const progressionConfig = window.CQ.progressionConfig;
 const calendar = window.CQ.calendar;
 const focusTimerModule = window.CQ.focusTimer;
 const flowers = window.CQ.flowers;
+const moodCheckinModule = window.CQ.moodCheckin;
 const baseWorldMap = world.createSampleMeadow();
 let worldHandle = null;
 let activeView = 'dashboard';
@@ -66,6 +67,7 @@ let selectedDateKey = null;
 const focusTimer = focusTimerModule.createTimer({ now: () => Date.now() });
 let focusInterval = null;
 let focusLabel = 'Pomodoro (25m)';
+let moodCheckinState = moodCheckinModule.createState();
 let recentlyCompletedFlowers = new Set();
 
 function newId() {
@@ -163,6 +165,20 @@ function clearCalendarSelection() {
   selectedDateKey = null;
   renderCalendar();
   renderTasks();
+}
+
+function renderMoodCheckin() {
+  const options = $('mood-options');
+  if (!options) return;
+  const selected = moodCheckinModule.moodFor(moodCheckinState.selectedMoodId);
+  options.querySelectorAll('[data-mood-id]').forEach((button) => {
+    const isSelected = Boolean(selected && button.dataset.moodId === selected.id);
+    button.setAttribute('aria-pressed', String(isSelected));
+    button.classList.toggle('is-selected', isSelected);
+  });
+  $('mood-feedback').textContent = selected
+    ? 'Thanks for checking in. Take your next step at your own pace.'
+    : '';
 }
 
 function updateFocusUI(state) {
@@ -913,6 +929,7 @@ function mutateDecoration(action, id) {
 
 function render() {
   renderStats();
+  renderMoodCheckin();
   renderCalendar();
   renderTasks();
   renderBiomeControls();
@@ -1074,6 +1091,13 @@ $('calendar-clear').addEventListener('click', clearCalendarSelection);
 $('calendar-add').addEventListener('click', () => openDialog(null, {
   date: selectedDateKey || calendar.localDateKey(new Date())
 }));
+
+$('mood-options').addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-mood-id]');
+  if (!button) return;
+  moodCheckinState = moodCheckinModule.selectMood(moodCheckinState, button.dataset.moodId);
+  renderMoodCheckin();
+});
 
 $('focus-pomodoro').addEventListener('click', () => {
   stopFocusInterval();

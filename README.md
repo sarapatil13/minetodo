@@ -6,7 +6,7 @@ Minetodo is a local-first, browser-based productivity application for planning o
 
 The two experiences share one task engine and one reward ledger. You can use every productivity feature without ever opening CozyQuest, and you can visit the world whenever the reward loop feels motivating. Nothing about the core task list requires the world.
 
-Phase 2.8 is complete. The baseline for this documentation milestone is `77a8227` (`fix: stabilize Phase 2.8 dashboard integration`).
+Phase 2.8 is complete; the current main baseline is `c7050ee`.
 
 ## Documentation map
 
@@ -34,6 +34,7 @@ Phase 2.8 is complete. The baseline for this documentation milestone is `77a8227
 - **Optional local dates** in `YYYY-MM-DD` form, used by the calendar and daily progress display.
 - **A monthly calendar** with previous/next navigation, today and task-date markers, date filtering, a clear-filter control and quick add using the shared task dialog.
 - **A focus timer** with a 25-minute Pomodoro preset, custom durations, start/pause/resume/reset, a progress indicator and in-widget completion feedback.
+- **Mood check-in:** choose one of five nonjudgmental labels for how you feel right now. The selection stays in page memory and clears on reload; the app saves no notes or mood history.
 - **Flower appreciation:** one deterministic decorative flower beside each completed task title, with a one-time bloom on completion.
 - **Backup and restore:** JSON export/import with validation, confirmation summaries and timestamped local backup keys.
 - Responsive layouts and accessible controls for desktop, tablet, mobile and narrow-mobile widths.
@@ -52,7 +53,11 @@ Phase 2.8 is complete. The baseline for this documentation milestone is `77a8227
 
 ## Visual documentation
 
-There are no committed screenshot or image assets in this repository. The interface is generated from `index.html`, `styles.css` and the Canvas 2D world renderer, so a screenshot can be captured from a local run when one is needed. No image paths are referenced here to avoid broken links.
+There are no committed screenshot or image assets in this repository. The interface is generated from index.html, styles.css and the Canvas 2D world renderer, so a screenshot can be captured from a local run when one is needed. No image paths are referenced here to avoid broken links.
+
+## Mood check-in
+
+The dashboard offers five choices—Very low, Low, Okay, Good and Great—for a brief check-in about how you feel right now. You can change the selection at any time. It stays only in page memory and clears when the page is reloaded or closed. The app does not save mood history or free-text notes in browser storage or backups, and check-ins award no rewards. This is a lightweight check-in, not a clinical assessment.
 
 ## Run locally
 
@@ -162,6 +167,7 @@ src/stateCommit.js            validated two-domain commits, rollback and recover
 src/calendar.js               pure local-month generation and task/date mapping
 src/focusTimer.js             pure timestamp-based Pomodoro/custom timer state
 src/flowers.js                pure deterministic decorative flower assignment
+src/moodCheckin.js             pure ephemeral mood selection state
 
 src/world/coords.js           grid/screen transforms, tile picking and scene bounds
 src/world/tiles.js            canonical terrain definitions, aliases, variant helper
@@ -198,7 +204,7 @@ Run the full suite from the repository root:
 node --test
 ```
 
-The suite is hermetic: no network calls, real browser automation or credentials are required. It covers the reward matrix and invariants, task lifecycle and migration, storage quarantine and backup pruning, export/import rejection cases, script order and shell contracts, calendar dates, timer transitions, flower determinism and bloom behavior, world geometry and rendering, camera and pointer semantics, interaction lifecycle, progression, world-state validation, two-domain commits and recovery, unlocks, biomes and decorations. See [ARCHITECTURE.md](ARCHITECTURE.md) for how the tests are organized.
+The suite is hermetic: no network calls, real browser automation or credentials are required. It covers the reward matrix and invariants, task lifecycle and migration, storage quarantine and backup pruning, export/import rejection cases, script order and shell contracts, calendar dates, timer transitions, ephemeral mood selection and UI contracts, flower determinism and bloom behavior, world geometry and rendering, camera and pointer semantics, interaction lifecycle, progression, world-state validation, two-domain commits and recovery, unlocks, biomes and decorations. See [ARCHITECTURE.md](ARCHITECTURE.md) for how the tests are organized.
 
 Browser checks remain manual. A useful regression pass covers:
 
@@ -226,9 +232,9 @@ A new contributor or coding agent should: read this README, then [PRODUCT_REQUIR
 
 ## Scope boundary
 
-Implemented in Phase 2.8: the productivity dashboard, sidebar navigation, calendar and focus widgets, flower appreciation, CozyQuest visual identity, responsive polish and the integration stabilizations through `77a8227`.
+Implemented in Phase 2.8 through `c7050ee`: the productivity dashboard, sidebar navigation, calendar and focus widgets, flower appreciation, CozyQuest visual identity, responsive polish and integration stabilization. Phase 3.1 adds an ephemeral mood check-in.
 
-Not implemented: accounts, cloud sync, friend visits or collaborative worlds, voice input, automatic recurring-task generation, recurrence-aware calendar entries, AI suggestions, analytics, mood/journal/breathing/self-care workflows, companion interactions, a shop/spending economy, crafting, object rotation, a full map editor, real-time 3D movement, flower inventory/collection scoring or competitive mechanics. These are possible later stages, not current features.
+Not implemented: accounts, cloud sync, friend visits or collaborative worlds, voice input, automatic recurring-task generation, recurrence-aware calendar entries, AI suggestions, analytics, saved mood history, journaling/reflection, breathing/relaxation and other self-care workflows, companion interactions, a shop/spending economy, crafting, object rotation, a full map editor, real-time 3D movement, flower inventory/collection scoring or competitive mechanics. These are possible later stages, not current features.
 
 ## Git workflow
 

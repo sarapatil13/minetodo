@@ -95,6 +95,20 @@
 
           <aside class="widget-stack">
             <article class="widget progress-card card"><div class="card-title"><span>YOUR PROGRESS</span><span>✨</span></div><div class="level-line"><b id="level-name">Seedling</b><span id="level-progress-text">0 / 100 XP</span></div><div class="progress-track"><div id="xp-bar" class="progress-fill"></div></div><p class="muted" id="next-level">100 XP to Sprout</p><div id="world-growth" class="world-growth"><div class="world-growth-heading"><b id="world-stage-name">Starting Meadow</b><span id="world-stage-xp">0 XP</span></div><p id="world-next-unlock" class="world-growth-next">Next world feature at 100 XP: wildflowers appear</p><div id="world-growth-features" class="world-growth-features">The meadow is resting.</div><div id="world-growth-event" class="world-growth-event" hidden></div></div><p id="world-progress-status" class="sr-only" role="status" aria-live="polite"></p><div class="stat-grid"><div><b id="coins">0</b><small>🪙 Coins</small></div><div><b id="wood">0</b><small>🪵 Wood</small></div><div><b id="stone">0</b><small>🪨 Stone</small></div><div><b id="iron">0</b><small>⛏️ Iron</small></div></div></article>
+            <article class="widget mood-widget card" id="mood-widget">
+              <div class="card-title"><span>MOOD CHECK-IN</span><span aria-hidden="true">☁️</span></div>
+              <h3>How are you feeling right now?</h3>
+              <p class="muted mood-intro">Choose what feels closest. There is no right answer.</p>
+              <div class="mood-options" id="mood-options" role="group" aria-label="Choose how you are feeling">
+                <button type="button" class="mood-option" data-mood-id="very-low" aria-pressed="false"><span aria-hidden="true">😞</span><span>Very low</span></button>
+                <button type="button" class="mood-option" data-mood-id="low" aria-pressed="false"><span aria-hidden="true">😕</span><span>Low</span></button>
+                <button type="button" class="mood-option" data-mood-id="okay" aria-pressed="false"><span aria-hidden="true">😐</span><span>Okay</span></button>
+                <button type="button" class="mood-option" data-mood-id="good" aria-pressed="false"><span aria-hidden="true">🙂</span><span>Good</span></button>
+                <button type="button" class="mood-option" data-mood-id="great" aria-pressed="false"><span aria-hidden="true">😊</span><span>Great</span></button>
+              </div>
+              <p class="mood-feedback" id="mood-feedback" role="status" aria-live="polite"></p>
+              <p class="mood-privacy-note">This check-in stays in this page and clears when you reload.</p>
+            </article>
             <article class="gentle-card card"><div class="gentle-icon">🫶</div><div><b>Small steps count.</b><p>Rest is part of growing, too. There's no penalty for taking a slower day.</p></div></article>
           </aside>
         </div>
@@ -191,5 +205,6 @@
 <script src="src/calendar.js"></script>
 <script src="src/focusTimer.js"></script>
 <script src="src/flowers.js"></script>
+<script src="src/moodCheckin.js"></script>
 <script src="app.js"></script>
 </body></html>
