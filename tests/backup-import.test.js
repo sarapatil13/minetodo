@@ -94,3 +94,12 @@ test('a migrated v1 world replaces an existing v2 world on load', () => {
   assert.equal(loaded.state.ownership.items.length, 0, 'old v2 world must not survive the import');
   assert.deepEqual(loaded.state, migrated.state);
 });
+
+test('backup guidance explains import validation and the local safety copy', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(html, /JSON backups include tasks, rewards and saved world changes/);
+  assert.match(html, /Imports are checked before review; a local safety copy is saved before changes/);
+  assert.match(app, /const safetyCopyLine = 'A local safety copy will be saved before these changes/);
+  assert.match(app, /backup: true,[\s\S]*message: 'Backup imported/);
+  assert.ok(app.indexOf('transfer.parseImport(String(reader.result)') < app.indexOf("if (!confirm(message)) return;"));
+});

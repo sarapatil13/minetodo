@@ -1253,6 +1253,7 @@ $('import-file').addEventListener('change', (e) => {
       importedWorld = normalized.state;
     }
     const s = result.summary;
+    const safetyCopyLine = 'A local safety copy will be saved before these changes.\n';
     const worldLine = result.hasWorld
       ? '\nWorld changes: included; they will replace your saved world changes.'
       : '\nWorld changes: not included; your current world will be kept.';
@@ -1261,6 +1262,7 @@ $('import-file').addEventListener('change', (e) => {
       : '';
     const message =
       'Import this backup?\n\n' +
+      safetyCopyLine +
       `Tasks: ${s.taskCount} (${s.doneCount} done)\n` +
       `Reward entries: ${s.ledgerCount}\n` +
       `XP: ${s.xp} · coins: ${s.coins}\n` +

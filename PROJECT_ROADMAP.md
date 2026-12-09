@@ -93,7 +93,7 @@ Status terms: **Complete** means supported by implementation and regression evid
 ### Phase 7 — Production Readiness — Partially complete; 7.1 complete
 
 **7.1 — Local Security and Resilience Review — Complete:** reviewed untrusted imported/local values, storage, backup/import, two-domain commit rollback and recovery-marker replay. Escaped persisted task/owned/placement IDs in action attributes and added strict recovery marker type/key validation. Evidence and residual risks: `SECURITY_REVIEW.md`; focused security/storage/transfer/recovery suites pass (19 tests); full regression evidence follows. No schema, reward or external-service changes.
-**7.2 — Backup and Recovery UX:** improve validation and recovery guidance without changing import-before-write, absent-world preservation, rollback or recovery-marker guarantees.
+**7.2 — Backup and Recovery UX — Complete:** added dashboard guidance on backup contents and import validation, plus a confirmation note that a local safety copy is saved before replacement. Regression coverage verifies the guidance, validation-before-review ordering and backup-enabled import path. Full suite: 423 passed, 0 failed, 0 skipped (2026-12-09). Import-before-write, absent-world preservation, rollback and recovery-marker guarantees are unchanged.
 **7.3 — CI Validation:** select a provider and least-privilege workflow. Approval is required before enabling an external service or credentials.
 **7.4 — Deployment Architecture:** compare static hosting and backend options, costs, ownership, security headers, offline and rollback behavior; obtain approval before infrastructure.
 **7.5 — Release Operations:** define versioning, monitoring, incident response, support and data deletion before production deployment.
@@ -112,7 +112,7 @@ Status terms: **Complete** means supported by implementation and regression evid
 
 ## Autonomous milestone dependency plan
 
-The user mandate authorizes detailed subphase design and implementation. Schema-neutral, local and reversible milestones may proceed. Privacy, external-service, cost and invariant gates remain approval requirements. Phases 4.1, 5.1, 5.2 and 7.1 are complete. Continue with Phase 7.2 Backup and Recovery UX; keep economy changes behind the invariant approval gate.
+The user mandate authorizes detailed subphase design and implementation. Schema-neutral, local and reversible milestones may proceed. Privacy, external-service, cost and invariant gates remain approval requirements. Phases 4.1, 5.1, 5.2, 7.1 and 7.2 are complete. Continue with Phase 7.3 CI Validation; keep economy changes behind the invariant approval gate.
 ## Cross-phase constraints
 
 - Preserve productivity-first use and keep CozyQuest optional.
