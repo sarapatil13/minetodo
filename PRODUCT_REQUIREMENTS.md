@@ -1,6 +1,6 @@
 # Minetodo and CozyQuest — Product Requirements Document
 
-**Status:** Phase 4.1 Task Search implemented; Phases 3.1 and 3.2 self-care tools implemented
+**Status:** Phase 5.1 Companion Interaction implemented; Phase 4.1 Task Search and Phases 3.1–3.2 self-care tools implemented
 **Product direction:** Cozy, game-inspired productivity and self-care companion
 **Platform:** Responsive, local-first web app; no backend required
 
@@ -49,6 +49,12 @@ This remains a product hypothesis. It should be validated with conversations abo
 - A clear control resets only the query; an empty state appears when no titles match.
 - Query state exists only in page memory. It is not stored, exported, backed up or added to the task schema.
 
+### Companion greeting (Phase 5.1)
+
+- CozyQuest offers an optional greeting button with short rotating responses from a meadow companion.
+- The interaction is keyboard and pointer accessible, uses a polite status message and resets when the world view is mounted or closed.
+- Companion state is page-only and does not change tasks, rewards, saved world data, exports or backups. Decorative motion respects reduced-motion preferences.
+
 ### Optional CozyQuest
 
 - Canvas 2D isometric meadow with camera pan/zoom and read-only object/pond inspection.
@@ -61,7 +67,7 @@ This remains a product hypothesis. It should be validated with conversations abo
 
 ### Explicitly not implemented
 
-Accounts, cloud sync, friend visits or collaborative worlds, voice input, automatic recurrence, AI suggestions, analytics, saved mood history, journaling/reflection and other dedicated self-care workflows, companion interactions, shop/spending economy, crafting, object rotation, full map editor, real-time 3D movement, flower inventory/collection scoring and competitive mechanics.
+Accounts, cloud sync, friend visits or collaborative worlds, voice input, automatic recurrence, AI suggestions, analytics, saved mood history, journaling/reflection and other dedicated self-care workflows, shop/spending economy, crafting, object rotation, full map editor, real-time 3D movement, flower inventory/collection scoring and competitive mechanics.
 
 Task types named **Daily habit** and **Recurring task** are labels only. No automatic recurrence engine or recurring calendar generation exists.
 

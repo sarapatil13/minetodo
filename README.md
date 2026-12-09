@@ -50,7 +50,7 @@ Phase 2.8 is complete; the current main baseline is `c7050ee`.
 - Acquire, place, move, remove and switch-biome controls, plus a reset for saved world changes.
 - Shared progression: the world reads XP from the same task ledger as the dashboard. No second XP counter exists.
 - World-state v2 with legacy v1 migration, validated local persistence, quarantine of malformed data, export/import and rollback-safe commits.
-- A distinct in-app CozyQuest view with an introduction, a progression summary and a clear **Back to Minetodo Dashboard** control.
+- A distinct in-app CozyQuest view with an introduction, a progression summary, an ephemeral companion greeting and a clear **Back to Minetodo Dashboard** control.
 
 ## Visual documentation
 
@@ -171,6 +171,7 @@ src/flowers.js                pure deterministic decorative flower assignment
 src/moodCheckin.js             pure ephemeral mood selection state
 src/breathingPause.js          pure ephemeral breathing-pause control
 src/taskSearch.js              pure in-memory title search and filter composition
+src/companion.js               pure ephemeral companion greeting responses
 
 src/world/coords.js           grid/screen transforms, tile picking and scene bounds
 src/world/tiles.js            canonical terrain definitions, aliases, variant helper
@@ -235,9 +236,9 @@ A new contributor or coding agent should: read this README, then [PRODUCT_REQUIR
 
 ## Scope boundary
 
-Implemented in Phase 2.8 through `c7050ee`: the productivity dashboard, sidebar navigation, calendar and focus widgets, flower appreciation, CozyQuest visual identity, responsive polish and integration stabilization. Phase 3.1 adds an ephemeral mood check-in.
+Implemented in Phase 2.8 through `c7050ee`: the productivity dashboard, sidebar navigation, calendar and focus widgets, flower appreciation, CozyQuest visual identity, responsive polish and integration stabilization. Phase 3 adds ephemeral mood and breathing tools; Phase 4.1 adds in-memory task title search; Phase 5.1 adds an ephemeral CozyQuest companion greeting.
 
-Not implemented: accounts, cloud sync, friend visits or collaborative worlds, voice input, automatic recurring-task generation, recurrence-aware calendar entries, AI suggestions, analytics, saved mood history, journaling/reflection and other self-care workflows, companion interactions, a shop/spending economy, crafting, object rotation, a full map editor, real-time 3D movement, flower inventory/collection scoring or competitive mechanics. These are possible later stages, not current features.
+Not implemented: accounts, cloud sync, friend visits or collaborative worlds, voice input, automatic recurring-task generation, recurrence-aware calendar entries, AI suggestions, analytics, saved mood history, journaling/reflection and other self-care workflows, a shop/spending economy, crafting, object rotation, a full map editor, real-time 3D movement, flower inventory/collection scoring or competitive mechanics. These are possible later stages, not current features.
 
 ## Git workflow
 

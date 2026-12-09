@@ -2499,3 +2499,47 @@ legend {
     max-width: none;
   }
 }
+
+/* Phase 5.1: ephemeral CozyQuest companion interaction. */
+.companion-widget {
+  display: grid;
+  grid-template-columns: 44px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 11px;
+  margin: 12px 0;
+  padding: 11px 13px;
+  border: 1px solid #dce7d4;
+  border-radius: 13px;
+  background: #f8fbf4;
+}
+
+.companion-face {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #e8f1df;
+  font-size: 24px;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.companion-widget:focus-within .companion-face {
+  transform: rotate(-8deg) scale(1.06);
+  background: #dcebd2;
+}
+
+.companion-copy b { color: #49674d; font-size: 12px; }
+.companion-copy p { margin: 3px 0 0; color: #718271; font-size: 11px; line-height: 1.45; }
+.companion-greet { min-height: 36px; padding: 7px 11px; }
+
+@media (max-width: 440px) {
+  .companion-widget { grid-template-columns: 38px minmax(0,1fr); }
+  .companion-face { width: 36px; height: 36px; font-size: 21px; }
+  .companion-greet { grid-column: 2; justify-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .companion-face { transition: none; }
+  .companion-widget:focus-within .companion-face { transform: none; }
+}

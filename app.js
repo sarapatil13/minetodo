@@ -18,8 +18,10 @@ const flowers = window.CQ.flowers;
 const moodCheckinModule = window.CQ.moodCheckin;
 const breathingPauseModule = window.CQ.breathingPause;
 const taskSearchModule = window.CQ.taskSearch;
+const companionModule = window.CQ.companion;
 const baseWorldMap = world.createSampleMeadow();
 let worldHandle = null;
+let companionState = companionModule.createState();
 let activeView = 'dashboard';
 let pendingFocusTarget = null;
 const COZYQUEST_HASH = '#cozyquest';
@@ -461,6 +463,7 @@ function replaceHash(hash) {
 }
 
 function destroyWorld() {
+  companionState = companionModule.createState();
   if (!worldHandle) return;
   const handle = worldHandle;
   worldHandle = null;
@@ -524,6 +527,7 @@ function enterCozyQuest() {
 
   destroyWorld();
   cozyView.replaceChildren(template.content.cloneNode(true));
+  companionState = companionModule.createState();
 
   // The cloned canvas must be visible before the controller measures it.
   dashboardView.hidden = true;
@@ -1262,6 +1266,14 @@ document.addEventListener('click', (e) => {
   const target = e.target;
   const cozyView = $('view-cozyquest');
   if (!cozyView || cozyView.hidden || !target || typeof target.closest !== 'function') return;
+
+  const greetBtn = target.closest('#companion-greet');
+  if (greetBtn && cozyView.contains(greetBtn)) {
+    companionState = companionModule.greet(companionState);
+    const response = $('companion-response');
+    if (response) response.textContent = companionModule.response(companionState);
+    return;
+  }
 
   const backBtn = target.closest('#back-to-dashboard');
   if (backBtn && cozyView.contains(backBtn)) {

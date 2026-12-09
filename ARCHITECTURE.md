@@ -72,7 +72,7 @@ Important order constraints:
 - `src/world/content.js` loads before the public world adapter.
 - `src/worldState.js` loads before `src/world/decorations.js`, `src/stateCommit.js` and `app.js`.
 - `src/progressionConfig.js` loads before world progression and `app.js`.
-- Calendar, focus timer, flowers, mood check-in, breathing-pause and task-search scripts load before app.js.
+- Calendar, focus timer, flowers, mood check-in, breathing-pause, task-search and companion scripts load before app.js.
 - `src/transfer.js` is loaded before `src/worldState.js` on purpose: it resolves the world validator lazily at export/import time instead of at script evaluation time.
 - `app.js` is always last.
 
@@ -95,6 +95,7 @@ A test in `tests/app-shell.test.js` checks that every script is loaded exactly o
 | `src/moodCheckin.js` | Pure in-memory mood choice state; no storage or side effects |
 | `src/breathingPause.js` | Pure in-memory start/stop state and user-facing status copy |
 | `src/taskSearch.js` | Pure title-query normalization and ordered composition with status/date filters |
+| `src/companion.js` | Immutable ephemeral greeting state and friendly response copy |
 
 ### Persistence and world orchestration
 
@@ -262,6 +263,10 @@ Render discipline in `app.js`:
 - Bloom IDs are consumed by the next renderTasks(), so unrelated renders do not replay animations.
 - Mood selection is in-memory UI state. The mood module has no DOM, storage, timer or listener access; the app updates only the mood widget when a choice changes.
 - The breathing pause is also page-only. Its pure module manages toggle state; CSS supplies the optional cue, with reduced motion disabling it. It shares no JavaScript timer with the focus widget.
+
+### Phase 5.1 Companion Interaction
+
+`src/companion.js` provides immutable page-only greeting state and a small cycle of friendly response copy. The existing document-level delegated click handler updates only the mounted CozyQuest status region; `enterCozyQuest()` and `destroyWorld()` reset state, and cloned controls add no listeners. CSS keeps decoration subtle and removes its transition for reduced-motion users.
 
 ### Phase 4.1 Task Search
 

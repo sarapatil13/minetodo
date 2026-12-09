@@ -2,7 +2,7 @@
 
 **Verified:** 2026-12-09
 **Phase 3.1 baseline:** c7050ee on main (origin/main)
-**Current branch:** feature/phase-3.1-mood-checkin (Phase 4.1 local changes pending commit)
+**Current branch:** feature/phase-3.1-mood-checkin (5.1 local changes pending commit)
 **Scope:** Phases 0–8 from the project handoff, reconciled against the checked-in implementation, tests, Git history, README, PRD, architecture guide, and current AGENTS.md.
 
 Status terms: **Complete** means supported by implementation and regression evidence; **Partially complete** means meaningful pieces exist but the roadmap scope is unfinished; **Not started** means no implementation for that phase’s future scope; **Needs clarification** means requirements or acceptance criteria are not yet defined. “Blocked” is reserved for an external dependency preventing otherwise-defined work.
@@ -15,8 +15,8 @@ Status terms: **Complete** means supported by implementation and regression evid
 | 1 — Task Engine | Complete | CRUD, reward matrix, permanent ledger, validation/migration, transfer and persistence tests are implemented. |
 | 2 — Living World / CozyQuest | Complete | Phases 2.1–2.8 are implemented and covered by world, shell, lifecycle and responsive tests; latest history includes stabilization and documentation commits. |
 | 3 — Self-care and Focus | Partially complete | Focus timer and Self-care task label predate Phase 3. Subphases 3.1 Mood Check-In and 3.2 Guided Breathing Pause are implemented as ephemeral, reward-neutral dashboard tools. Persistent mood history, journaling and recurrence remain gated by data-lifecycle or schema decisions. |
-| 4 — Advanced Task Management | In progress; 4.1 complete |
-| 5 — Game Mechanics and Progression | Partially complete; execution plan defined | Existing progression is complete. Planned work begins with optional non-persistent companion interactions; economy, crafting and world-editor schema changes are gated. |
+| 4 — Advanced Task Management | In progress; 4.1 complete | Search composes with status/date filters in memory; 405-test suite passed. |
+| 5 — Game Mechanics and Progression | Partially complete; 5.1 complete | Existing progression remains intact; ephemeral companion greeting shipped. Economy, crafting and world-editor schema changes are gated. |
 | 6 — Social Features | Not started; architecture gated | Identity, consent, access control, data ownership, sync conflicts, hosting and deletion rules must be approved before implementation. |
 | 7 — Production Readiness | Partially complete; execution plan defined | Local validation, recovery, accessibility and hermetic tests exist. Threat-model and local recovery review can proceed; CI provider, deployment, backend and monitoring require architecture/cost approval. |
 | 8 — Intelligence and AI | Not started; privacy and service gated | First propose consent-aware local insights and deterministic planning. Mood/task-history use, remote inference, external APIs and operating cost require explicit review. |
@@ -35,7 +35,7 @@ Status terms: **Complete** means supported by implementation and regression evid
 
 **Implemented:** browser-run static shell, vanilla HTML/CSS/JavaScript, UMD modules, local-first operation, and dependency-free Node tests.
 **Dependencies:** none.
-**Evidence:** README run instructions and architecture script-order/UMD sections; the current full suite passes: 405 passed, 0 failed, 0 skipped after Phase 4.1 (2026-12-09).
+**Evidence:** README run instructions and architecture script-order/UMD sections; the current full suite passes: 411 passed, 0 failed, 0 skipped after Phase 5.1 (2026-12-09).
 **Acceptance:** the existing app runs from the documented static entry point; source remains compatible with the project’s no-build constraints.
 
 ### Phase 1 — Task Engine — Complete
@@ -74,9 +74,9 @@ Status terms: **Complete** means supported by implementation and regression evid
 **4.5 — Recurrence — Planned, task-schema gated:** coordinate with Phase 3.5; define templates, occurrence identity, completion rewards and DST/missed-instance rules before storage or calendar changes.
 **Dependencies:** 4.1 is schema-neutral and may proceed autonomously; later subphases require written decisions and migration/permission review.
 
-### Phase 5 — Game Mechanics and Progression — Partially complete; execution plan defined
+### Phase 5 — Game Mechanics and Progression — Partially complete; 5.1 complete
 
-**5.1 — Companion Interactions — Planned:** optional cosmetic, non-persistent interactions in CozyQuest with no task/reward effects. Acceptance: keyboard/pointer usable, reduced-motion safe, world lifecycle cleanup verified.
+**5.1 — Companion Interactions — Complete:** CozyQuest includes an optional keyboard/pointer greeting with rotating friendly responses. State is in memory, resets on mount/teardown and does not affect tasks, rewards or world data. Reduced-motion removes decorative transitions. Evidence: `src/companion.js`, the CozyQuest template, delegated app handler, `tests/companion.test.js`; focused 6 tests and full suite 411 passed, 0 failed on 2026-12-09. Manual browser verification remains unavailable under policy.
 **5.2 — World Editing Improvements — Planned:** improve placement discovery and preview using existing ownership/placement APIs and world-state v2 shape. Acceptance: existing placement validation stays authoritative; reset/rollback/import remain intact.
 **5.3 — Economy and Crafting — Planned, invariant gated:** define spending, inventory, acquisition and balance alternatives. Requires approval before changing reward formulas, ledger meaning, inventory or world-state v2.
 **5.4 — Rotation and Map Editing — Planned, schema gated:** scope object rotation and terrain edits, serialization, collision bounds and migrations before adding state fields.
@@ -112,7 +112,7 @@ Status terms: **Complete** means supported by implementation and regression evid
 
 ## Autonomous milestone dependency plan
 
-The user mandate authorizes detailed subphase design and implementation. Schema-neutral, local and reversible milestones may proceed. Privacy, external-service, cost and invariant gates remain approval requirements. Phase 4.1 Task Search is complete. The next independent milestone is 5.1 Companion Interactions; continue while data-lifecycle decisions are pending.
+The user mandate authorizes detailed subphase design and implementation. Schema-neutral, local and reversible milestones may proceed. Privacy, external-service, cost and invariant gates remain approval requirements. Phase 4.1 Task Search and Phase 5.1 Companion Interactions are complete. The next non-gated milestone is 5.2 World Editing Improvements, using existing validated ownership and placement APIs.
 ## Cross-phase constraints
 
 - Preserve productivity-first use and keep CozyQuest optional.
@@ -134,5 +134,5 @@ The user mandate authorizes detailed subphase design and implementation. Schema-
 ## Suggested execution order
 
 1. Complete browser/device verification for Phase 3.1 and 3.2 when an allowed surface is available; automated suite validation is complete.
-2. Continue with reward-neutral Phase 5.1 Companion Interactions while mood-history and journal lifecycle decisions remain pending.
+2. Continue with Phase 5.2 World Editing Improvements using existing world-state v2 APIs while mood-history and journal lifecycle decisions remain pending.
 3. Keep Phase 3.3/3.4, recurrence, social, production hosting and AI data use behind their documented approval gates.
