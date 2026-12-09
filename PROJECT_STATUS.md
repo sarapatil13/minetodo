@@ -4,7 +4,7 @@
 **Current phase:** Phase 3 in progress.
 **Completed milestone:** Phase 3.1 Mood Check-In.
 **Verified implementation commit:** 55a2137 — feat: add ephemeral mood check-in.
-**Latest branch commit:** b81356b — docs: record Phase 3.1 validation.
+**Validation record commit:** b81356b — docs: record Phase 3.1 validation.
 **Branch:** feature/phase-3.1-mood-checkin.
 **Working tree:** the milestone is committed; the pre-existing untracked AGENTS.md remains untouched and excluded.
 

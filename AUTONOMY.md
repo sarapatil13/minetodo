@@ -11,7 +11,7 @@
 
 ## Current verified state
 
-- Phase 3.1 Mood Check-In is committed locally as 55a2137 on branch feature/phase-3.1-mood-checkin, created from main at c7050ee. The latest branch commit is b81356b (validation documentation).
+- Phase 3.1 Mood Check-In is committed locally as 55a2137 on branch feature/phase-3.1-mood-checkin, created from main at c7050ee. The Phase 3.1 validation record is committed as b81356b.
 - The check-in offers five labels. The current selection is in page memory only and clears on reload; no free text, saved history, analytics, reward or backup changes are included.
 - Persistent mood history and its retention, deletion, export and data-ownership behavior remain a product/privacy decision.
 - Existing untracked AGENTS.md was preserved and excluded from staging.
