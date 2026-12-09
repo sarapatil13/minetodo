@@ -306,7 +306,7 @@ Commit phases:
 9. On failure, roll back bytes written in this commit.
 10. If rollback fails, write `cozyquest.commit-recovery.v1`.
 
-Startup calls `stateCommit.recover(store)` before loading either domain. A successfully replayed marker is cleared. An unreadable or unsupported marker is reported without touching state. While `recoveryPending` is true, `app.commitState()` blocks further writes until the page is reloaded.
+Startup calls `stateCommit.recover(store)` before loading either domain. A successfully replayed marker is cleared. A marker must have boolean domains, string-or-null raw snapshots, and only the known storage keys; invalid or unreadable markers are reported without touching state. See [SECURITY_REVIEW.md](SECURITY_REVIEW.md) for the local trust-boundary and recovery review. While `recoveryPending` is true, `app.commitState()` blocks further writes until the page is reloaded.
 
 Load order after recovery:
 

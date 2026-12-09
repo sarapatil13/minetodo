@@ -388,8 +388,17 @@
       };
     }
 
+    const markerKeys = isRecord(marker && marker.keys) ? marker.keys : null;
+    const domainsValid = isRecord(marker && marker.domains) &&
+      DOMAINS.every((domain) => typeof marker.domains[domain] === 'boolean') &&
+      DOMAINS.some((domain) => marker.domains[domain] === true);
+    const valuesValid = isRecord(marker && marker.values) &&
+      DOMAINS.every((domain) => Object.prototype.hasOwnProperty.call(marker.values, domain) &&
+        (marker.values[domain] === null || typeof marker.values[domain] === 'string'));
+    const keysValid = markerKeys && markerKeys.task === taskStorage.V2_KEY &&
+      (markerKeys.world === worldState.KEY || markerKeys.world === worldState.KEY_V2);
     if (!isRecord(marker) || marker.schemaVersion !== RECOVERY_SCHEMA ||
-        !isRecord(marker.domains) || !isRecord(marker.values)) {
+        !domainsValid || !valuesValid || !keysValid) {
       return {
         ok: false,
         recovered: false,
@@ -399,8 +408,7 @@
 
     const restored = [];
     const issues = [];
-    const markerKeys = isRecord(marker.keys) ? marker.keys : {};
-    const worldKey = markerKeys.world === worldState.KEY_V2 ? worldState.KEY_V2 : worldState.KEY;
+    const worldKey = markerKeys.world;
     for (const domain of DOMAINS) {
       if (marker.domains[domain] !== true) continue;
       if (!Object.prototype.hasOwnProperty.call(marker.values, domain)) {

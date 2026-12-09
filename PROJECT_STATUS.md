@@ -1,9 +1,9 @@
 # Minetodo Project Status
 
 **Audit date:** 2026-12-09
-**Current phase:** Phase 5 in progress; Phase 3 has approval-gated follow-on work.
-**Completed milestones:** Phase 3.1 Mood Check-In; Phase 3.2 Guided Breathing Pause; Phase 4.1 Task Search; Phase 5.1 Companion Interactions; Phase 5.2 World Editing Improvements.
-**Verified implementation commits:** 55a2137 — ephemeral mood check-in; ef4131a — guided breathing pause; Phase 4.1 Task Search: fa47e3a; Phase 5.1 Companion Interactions: d47b969; Phase 5.2 World Editing Improvements pending local commit.
+**Current phase:** Phase 7 in progress; Phases 5.3 and 3 follow-ons have approval gates.
+**Completed milestones:** Phase 3.1 Mood Check-In; Phase 3.2 Guided Breathing Pause; Phase 4.1 Task Search; Phase 5.1 Companion Interactions; Phase 5.2 World Editing Improvements; Phase 7.1 Local Security and Resilience Review.
+**Verified implementation commits:** 55a2137 — ephemeral mood check-in; ef4131a — guided breathing pause; Phase 4.1 Task Search: fa47e3a; Phase 5.1 Companion Interactions: d47b969; Phase 5.2 World Editing Improvements: aca6666; Phase 7.1 Local Security and Resilience Review: fixes verified; local commit pending.
 **Validation record commit:** b81356b — docs: record Phase 3.1 validation.
 **Branch:** feature/phase-3.1-mood-checkin.
 **Repository note:** the pre-existing untracked AGENTS.md remains untouched and excluded from commits.
@@ -19,12 +19,12 @@
 - Phase 3.1 full suite: 391 passed, 0 failed, 0 skipped; re-run on 2026-12-08 also passed.
 - Phase 3.2 focused suite: 6 passed, 0 failed; full suite: 397 passed, 0 failed, 0 skipped on 2026-12-09.
 - Phase 4.1 focused search/calendar suites: 15 passed, 0 failed; full suite: 405 passed, 0 failed, 0 skipped on 2026-12-09.
-- Phase 5.1 focused suite: 6 passed; full suite: 411 passed, 0 failed, 0 skipped. Phase 5.2 focused preview/shell/decoration suites: 24 passed; full suite: 417 passed, 0 failed, 0 skipped; `node --check app.js` and `git diff --check` passed on 2026-12-09.
+- Phase 5.1 focused suite: 6 passed; full suite: 411 passed, 0 failed, 0 skipped. Phase 5.2 focused preview/shell/decoration suites: 24 passed; full suite: 417 passed, 0 failed, 0 skipped; `node --check app.js` and `git diff --check` passed on 2026-12-09. Phase 7.1 focused security/state-commit suites: 19 passed; full suite: 422 passed, 0 failed, 0 skipped; both changed JavaScript files passed syntax checks on 2026-12-09.
 - Staged diff whitespace check passed before commit.
 - Browser verification: blocked. Browser policy rejected the local file URL (allowed protocols: http and https) and explicitly disallowed alternate routes; no workaround was attempted.
 - Codex CLI 0.174.0-alpha.17 launches, but its command runner reported: Failed to create unified exec process: app runtime provisioning service is unavailable; refusing helper fallback. The CLI process exited 0 while its attempted shell command exited -1 and the requested task failed. No configuration or permission settings were changed.
 
-## Completed before Phase 3.1
+## Initial repository audit
 
 - Verified repository state, branch/ref relationships, history, and the untracked AGENTS.md.
 - Read README.md, PRODUCT_REQUIREMENTS.md, ARCHITECTURE.md and AGENTS.md.
@@ -51,17 +51,23 @@
 - Added a pure UMD module and six focused tests.
 - Manual browser validation remains blocked by the existing local-file browser policy.
 
+## Phase 7.1 security and resilience review
+
+- Escaped imported task and world identifiers before inserting them into action attributes; hardened recovery marker validation for domains, snapshots and storage keys.
+- Added SECURITY_REVIEW.md and five regression tests. Focused security and state-commit suites: 19 passed; full suite: 422 passed, 0 failed, 0 skipped on 2026-12-09.
+- `node --check app.js`, `node --check src/stateCommit.js` and `git diff --check` passed.
+
 ## Current implementation summary
 
 - Phases 0, 1 and 2.1–2.8 are complete.
 - Phase 3.1 and 3.2 implementation and automated validation are complete; manual browser verification remains blocked.
 - Persistent mood history and its retention, deletion, backup/export and ownership behavior remain undecided.
-- Phase 4.1 Task Search is complete: accessible title search composes in memory with status/date filters and does not alter storage or backups. Phase 5.1 Companion Interactions and Phase 5.2 World Editing Improvements are complete; continue with independent Phase 7.1 local recovery and threat review while economy changes remain approval-gated; the full Phase 3–8 sequence and decision gates are recorded in PROJECT_ROADMAP.md.
+- Phase 4.1 Task Search is complete: accessible title search composes in memory with status/date filters and does not alter storage or backups. Phase 5.1 Companion Interactions and Phase 5.2 World Editing Improvements are complete; continue with Phase 7.2 Backup and Recovery UX while economy changes remain approval-gated; the full Phase 3–8 sequence and decision gates are recorded in PROJECT_ROADMAP.md.
 
 ## Next steps
 
 1. Revisit the browser check only when an allowed browser surface can open the local app without bypassing policy.
-2. Continue with independent Phase 7.1 local recovery and threat review while economy changes and sensitive data lifecycle decisions remain gated.
+2. Continue with Phase 7.2 Backup and Recovery UX while economy changes and sensitive data-lifecycle decisions remain gated.
 3. Do not introduce social accounts, paid services, task-schema changes, reward changes or world-state v2 changes without the documented approvals.
 
 ## Git and handoff notes

@@ -2,7 +2,7 @@
 
 **Verified:** 2026-12-09
 **Phase 3.1 baseline:** c7050ee on main (origin/main)
-**Current branch:** feature/phase-3.1-mood-checkin (5.1 local changes pending commit)
+**Current branch:** feature/phase-3.1-mood-checkin (7.1 local changes pending commit)
 **Scope:** Phases 0–8 from the project handoff, reconciled against the checked-in implementation, tests, Git history, README, PRD, architecture guide, and current AGENTS.md.
 
 Status terms: **Complete** means supported by implementation and regression evidence; **Partially complete** means meaningful pieces exist but the roadmap scope is unfinished; **Not started** means no implementation for that phase’s future scope; **Needs clarification** means requirements or acceptance criteria are not yet defined. “Blocked” is reserved for an external dependency preventing otherwise-defined work.
@@ -18,7 +18,7 @@ Status terms: **Complete** means supported by implementation and regression evid
 | 4 — Advanced Task Management | In progress; 4.1 complete | Search composes with status/date filters in memory; 405-test suite passed. |
 | 5 — Game Mechanics and Progression | Partially complete; 5.1–5.2 complete | Existing progression remains intact; companion greeting and schema-neutral placement preview shipped. Economy and crafting remain gated. |
 | 6 — Social Features | Not started; architecture gated | Identity, consent, access control, data ownership, sync conflicts, hosting and deletion rules must be approved before implementation. |
-| 7 — Production Readiness | Partially complete; execution plan defined | Local validation, recovery, accessibility and hermetic tests exist. Threat-model and local recovery review can proceed; CI provider, deployment, backend and monitoring require architecture/cost approval. |
+| 7 — Production Readiness | Partially complete; 7.1 complete | Local recovery/security review documented and two local hardening issues fixed. CI provider, deployment, backend and monitoring require architecture/cost approval. |
 | 8 — Intelligence and AI | Not started; privacy and service gated | First propose consent-aware local insights and deterministic planning. Mood/task-history use, remote inference, external APIs and operating cost require explicit review. |
 
 ## Subphase inventory
@@ -90,9 +90,9 @@ Status terms: **Complete** means supported by implementation and regression evid
 **6.4 — Visits and Collaboration:** only after access control, moderation, abuse response and deletion semantics are approved.
 **Acceptance:** every social action has explicit consent/authorization; revoked access takes effect; offline conflict outcomes are documented and tested.
 
-### Phase 7 — Production Readiness — Partially complete; execution plan defined
+### Phase 7 — Production Readiness — Partially complete; 7.1 complete
 
-**7.1 — Local Security and Resilience Review:** inventory trust boundaries, input surfaces, storage failure modes and recovery paths; prioritize fixes preserving local-first behavior.
+**7.1 — Local Security and Resilience Review — Complete:** reviewed untrusted imported/local values, storage, backup/import, two-domain commit rollback and recovery-marker replay. Escaped persisted task/owned/placement IDs in action attributes and added strict recovery marker type/key validation. Evidence and residual risks: `SECURITY_REVIEW.md`; focused security/storage/transfer/recovery suites pass (19 tests); full regression evidence follows. No schema, reward or external-service changes.
 **7.2 — Backup and Recovery UX:** improve validation and recovery guidance without changing import-before-write, absent-world preservation, rollback or recovery-marker guarantees.
 **7.3 — CI Validation:** select a provider and least-privilege workflow. Approval is required before enabling an external service or credentials.
 **7.4 — Deployment Architecture:** compare static hosting and backend options, costs, ownership, security headers, offline and rollback behavior; obtain approval before infrastructure.
@@ -112,7 +112,7 @@ Status terms: **Complete** means supported by implementation and regression evid
 
 ## Autonomous milestone dependency plan
 
-The user mandate authorizes detailed subphase design and implementation. Schema-neutral, local and reversible milestones may proceed. Privacy, external-service, cost and invariant gates remain approval requirements. Phases 4.1, 5.1 and 5.2 are complete. Phase 5.3 economy changes remain approval-gated; continue with independent Phase 7.1 local recovery and threat review.
+The user mandate authorizes detailed subphase design and implementation. Schema-neutral, local and reversible milestones may proceed. Privacy, external-service, cost and invariant gates remain approval requirements. Phases 4.1, 5.1, 5.2 and 7.1 are complete. Continue with Phase 7.2 Backup and Recovery UX; keep economy changes behind the invariant approval gate.
 ## Cross-phase constraints
 
 - Preserve productivity-first use and keep CozyQuest optional.
@@ -134,5 +134,5 @@ The user mandate authorizes detailed subphase design and implementation. Schema-
 ## Suggested execution order
 
 1. Complete browser/device verification for Phase 3.1 and 3.2 when an allowed surface is available; automated suite validation is complete.
-2. Continue with independent Phase 7.1 local recovery and threat review while economy and data-lifecycle decisions remain gated.
+2. Continue with Phase 7.2 Backup and Recovery UX while economy and sensitive data-lifecycle decisions remain gated.
 3. Keep Phase 3.3/3.4, recurrence, social, production hosting and AI data use behind their documented approval gates.

@@ -814,13 +814,13 @@ function renderTasks() {
       : '';
     return (
       `<article class="task-item ${t.done ? 'completed' : ''} ${modifiers}">` +
-      `<button class="task-check" data-action="toggle" data-id="${t.id}" aria-label="${t.done ? 'Mark not done' : 'Complete task'}">${t.done ? '✓' : ''}</button>` +
+      `<button class="task-check" data-action="toggle" data-id="${escapeHtml(t.id)}" aria-label="${t.done ? 'Mark not done' : 'Complete task'}">${t.done ? '✓' : ''}</button>` +
       `<div class="task-main"><b>${escapeHtml(t.title)}${flowerMarkup(t, bloomingIds)}</b><small>${escapeHtml(t.type)}${due}</small></div>` +
       `<span class="${badgeClass(t.priority)}">${escapeHtml(priorityLabel(t.priority))}</span>` +
       `<span class="task-reward">+${reward.xp} XP · +${reward.coins} 🪙</span>` +
       `<div class="task-actions">` +
-      `<button data-action="edit" data-id="${t.id}" aria-label="Edit task">✎</button>` +
-      `<button data-action="delete" data-id="${t.id}" aria-label="Delete task">×</button>` +
+      `<button data-action="edit" data-id="${escapeHtml(t.id)}" aria-label="Edit task">✎</button>` +
+      `<button data-action="delete" data-id="${escapeHtml(t.id)}" aria-label="Delete task">×</button>` +
       `</div></article>`
     );
   }).join('');
@@ -880,7 +880,7 @@ function renderDecorationControls() {
     const owned = ownedByCatalog.has(item.id);
     const label = owned ? 'Owned' : unlocked ? 'Acquire' : unlocks.describeRequirement(item.unlock);
     return `<div class="decor-item"><span>${escapeHtml(item.label)}</span>` +
-      `<button type="button" data-decor-action="acquire" data-id="${item.id}"${!unlocked || owned ? ' disabled' : ''}>` +
+      `<button type="button" data-decor-action="acquire" data-id="${escapeHtml(item.id)}"${!unlocked || owned ? ' disabled' : ''}>` +
       `${escapeHtml(label)}</button></div>`;
   }).join('');
 
@@ -894,7 +894,7 @@ function renderDecorationControls() {
       const label = def ? def.label : item.catalogId;
       const placed = placedOwners.has(item.id);
       return `<div class="decor-item"><span>${escapeHtml(label)}</span>` +
-        `<button type="button" data-decor-action="place" data-id="${item.id}"${placed ? ' disabled' : ''}>` +
+        `<button type="button" data-decor-action="place" data-id="${escapeHtml(item.id)}"${placed ? ' disabled' : ''}>` +
         `${placed ? 'Placed' : 'Place'}</button></div>`;
     }).join('')
     : '<p class="muted">Acquire a decoration to see it here.</p>';
@@ -908,8 +908,8 @@ function renderDecorationControls() {
       const label = def ? def.label : record.kind;
       return `<div class="decor-item"><span>${escapeHtml(label)} · ${record.col},${record.row}</span>` +
         `<span class="decor-actions">` +
-        `<button type="button" data-decor-action="move" data-id="${record.id}">Move</button>` +
-        `<button type="button" data-decor-action="remove" data-id="${record.id}">Remove</button>` +
+        `<button type="button" data-decor-action="move" data-id="${escapeHtml(record.id)}">Move</button>` +
+        `<button type="button" data-decor-action="remove" data-id="${escapeHtml(record.id)}">Remove</button>` +
         `</span></div>`;
     }).join('')
     : '<p class="muted">Nothing placed in this biome yet.</p>';
