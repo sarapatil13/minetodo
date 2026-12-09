@@ -1154,6 +1154,37 @@ body.is-cozyquest .points-chip b {
   width: 52px;
 }
 
+.placement-preview-wrap {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  padding: 8px 10px;
+  border: 1px solid #e4eadc;
+  border-radius: 10px;
+  background: #fbfcf8;
+}
+
+.placement-preview-wrap p { margin: 0; font-size: 10px; }
+.placement-preview-wrap small { font-size: 9px; }
+.placement-preview {
+  display: grid;
+  grid-template-columns: repeat(var(--placement-grid-columns, 11), 11px);
+  gap: 3px;
+  padding: 5px;
+  border-radius: 7px;
+  background: #eaf1e4;
+}
+
+.placement-preview-cell {
+  width: 11px;
+  height: 8px;
+  border-radius: 3px;
+  background: #fffdf7;
+  box-shadow: inset 0 0 0 1px #d8e3d1;
+}
+
+.placement-preview-cell.is-occupied { background: #829f75; box-shadow: none; }
+.placement-preview-cell.is-selected { background: #f2c66d; box-shadow: 0 0 0 2px #805d28; }
 .decor-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

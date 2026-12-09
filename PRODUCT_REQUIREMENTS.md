@@ -1,6 +1,6 @@
 # Minetodo and CozyQuest — Product Requirements Document
 
-**Status:** Phase 5.1 Companion Interaction implemented; Phase 4.1 Task Search and Phases 3.1–3.2 self-care tools implemented
+**Status:** Phase 5.2 placement preview implemented; Phase 5.1 companion and Phase 4.1 task search implemented; Phases 3.1–3.2 self-care tools implemented
 **Product direction:** Cozy, game-inspired productivity and self-care companion
 **Platform:** Responsive, local-first web app; no backend required
 
@@ -65,7 +65,7 @@ This remains a product hypothesis. It should be validated with conversations abo
 - World-state v2, legacy v1 migration, validation, quarantine, export/import and rollback-safe commits.
 - Distinct in-app CozyQuest view with introduction, shared-progress summary and a clear return to Minetodo.
 
-### Explicitly not implemented
+- Decoration placement controls include an 11×9 preview of the active composed biome and announce the selected coordinate and anchored object occupancy. The preview is advisory; existing place/move validators remain authoritative.
 
 Accounts, cloud sync, friend visits or collaborative worlds, voice input, automatic recurrence, AI suggestions, analytics, saved mood history, journaling/reflection and other dedicated self-care workflows, shop/spending economy, crafting, object rotation, full map editor, real-time 3D movement, flower inventory/collection scoring and competitive mechanics.
 

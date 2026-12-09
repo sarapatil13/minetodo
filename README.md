@@ -47,7 +47,7 @@ Phase 2.8 is complete; the current main baseline is `c7050ee`.
 - Four XP-derived world stages, two intermediate milestones and six cosmetic level thresholds.
 - Five biomes: Meadow Haven, Whispering Forest, Lakeside Rest, Amber Hollow and Snowy Village.
 - A seven-item decoration catalog with typed unlock requirements, independently owned item instances and per-biome placement state.
-- Acquire, place, move, remove and switch-biome controls, plus a reset for saved world changes.
+- Acquire, place, move, remove and switch-biome controls, plus a reset for saved world changes. The 11×9 placement preview marks the selected coordinate and occupied object anchors.
 - Shared progression: the world reads XP from the same task ledger as the dashboard. No second XP counter exists.
 - World-state v2 with legacy v1 migration, validated local persistence, quarantine of malformed data, export/import and rollback-safe commits.
 - A distinct in-app CozyQuest view with an introduction, a progression summary, an ephemeral companion greeting and a clear **Back to Minetodo Dashboard** control.

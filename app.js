@@ -869,6 +869,7 @@ function renderDecorationControls() {
     $('decor-owned').innerHTML = '<p class="muted">Decorations unlock with world state v2.</p>';
     $('decor-placed').innerHTML = '';
     $('placement-hint').textContent = '';
+    updatePlacementPreview(baseWorldMap);
     return;
   }
 
@@ -920,8 +921,46 @@ function renderDecorationControls() {
   $('placement-hint').textContent = active.ok && active.issues.length
     ? active.issues.length + ' saved placement(s) skipped for this biome.'
     : '';
+  updatePlacementPreview(composeWorldScene(currentXp(), savedWorldState).scene.map);
 }
 
+function updatePlacementPreview(map) {
+  const grid = $('placement-preview');
+  const label = $('placement-preview-label');
+  const colInput = $('place-col');
+  const rowInput = $('place-row');
+  if (!grid || !label || !colInput || !rowInput || !map) return;
+  const col = Number(colInput.value);
+  const row = Number(rowInput.value);
+  const width = map.width;
+  const height = map.height;
+  const validCell = Number.isInteger(col) && Number.isInteger(row) &&
+    col >= 0 && col < width && row >= 0 && row < height;
+  const occupied = validCell ? map.objects.find((object) => object.col === col && object.row === row) : null;
+  label.textContent = validCell
+    ? `Selected cell: column ${col}, row ${row}. ` + (occupied ? 'An object is anchored here; placement may be rejected.' : 'No object is anchored here; placement rules will check the saved world.')
+    : `Choose a column from 0 to ${width - 1} and a row from 0 to ${height - 1}.`;
+  grid.style.setProperty('--placement-grid-columns', width);
+  grid.innerHTML = Array.from({ length: width * height }, (_, index) => {
+    const cellCol = index % width;
+    const cellRow = Math.floor(index / width);
+    const isOccupied = map.objects.some((object) => object.col === cellCol && object.row === cellRow);
+    const isSelected = validCell && cellCol === col && cellRow === row;
+    return `<span class="placement-preview-cell${isOccupied ? ' is-occupied' : ''}${isSelected ? ' is-selected' : ''}"></span>`;
+  }).join('');
+}
+
+function refreshPlacementPreview() {
+  if (!savedWorldState || savedWorldState.schemaVersion !== 2) {
+    updatePlacementPreview(baseWorldMap);
+    return;
+  }
+  try {
+    updatePlacementPreview(composeWorldScene(currentXp(), savedWorldState).scene.map);
+  } catch {
+    updatePlacementPreview(baseWorldMap);
+  }
+}
 function mutateDecoration(action, id) {
   const settings = { taskState: state, now: new Date().toISOString() };
   let result;
@@ -1254,6 +1293,14 @@ window.addEventListener('hashchange', handleRouteChange);
 
 // World controls are cloned into the live view, so a stable document listener
 // handles them once instead of rebinding to each newly cloned element.
+document.addEventListener('input', (e) => {
+  const target = e.target;
+  const cozyView = $('view-cozyquest');
+  if (!target || (target.id !== 'place-col' && target.id !== 'place-row')) return;
+  if (!cozyView || cozyView.hidden || !cozyView.contains(target)) return;
+  refreshPlacementPreview();
+});
+
 document.addEventListener('change', (e) => {
   const target = e.target;
   if (!target || target.id !== 'biome-select') return;

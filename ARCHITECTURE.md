@@ -264,7 +264,7 @@ Render discipline in `app.js`:
 - Mood selection is in-memory UI state. The mood module has no DOM, storage, timer or listener access; the app updates only the mood widget when a choice changes.
 - The breathing pause is also page-only. Its pure module manages toggle state; CSS supplies the optional cue, with reduced motion disabling it. It shares no JavaScript timer with the focus widget.
 
-### Phase 5.1 Companion Interaction
+### Phase 5.2 World Editing Improvements
 
 `src/companion.js` provides immutable page-only greeting state and a small cycle of friendly response copy. The existing document-level delegated click handler updates only the mounted CozyQuest status region; `enterCozyQuest()` and `destroyWorld()` reset state, and cloned controls add no listeners. CSS keeps decoration subtle and removes its transition for reduced-motion users.
 

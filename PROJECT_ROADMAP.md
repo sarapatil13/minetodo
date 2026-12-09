@@ -16,7 +16,7 @@ Status terms: **Complete** means supported by implementation and regression evid
 | 2 — Living World / CozyQuest | Complete | Phases 2.1–2.8 are implemented and covered by world, shell, lifecycle and responsive tests; latest history includes stabilization and documentation commits. |
 | 3 — Self-care and Focus | Partially complete | Focus timer and Self-care task label predate Phase 3. Subphases 3.1 Mood Check-In and 3.2 Guided Breathing Pause are implemented as ephemeral, reward-neutral dashboard tools. Persistent mood history, journaling and recurrence remain gated by data-lifecycle or schema decisions. |
 | 4 — Advanced Task Management | In progress; 4.1 complete | Search composes with status/date filters in memory; 405-test suite passed. |
-| 5 — Game Mechanics and Progression | Partially complete; 5.1 complete | Existing progression remains intact; ephemeral companion greeting shipped. Economy, crafting and world-editor schema changes are gated. |
+| 5 — Game Mechanics and Progression | Partially complete; 5.1–5.2 complete | Existing progression remains intact; companion greeting and schema-neutral placement preview shipped. Economy and crafting remain gated. |
 | 6 — Social Features | Not started; architecture gated | Identity, consent, access control, data ownership, sync conflicts, hosting and deletion rules must be approved before implementation. |
 | 7 — Production Readiness | Partially complete; execution plan defined | Local validation, recovery, accessibility and hermetic tests exist. Threat-model and local recovery review can proceed; CI provider, deployment, backend and monitoring require architecture/cost approval. |
 | 8 — Intelligence and AI | Not started; privacy and service gated | First propose consent-aware local insights and deterministic planning. Mood/task-history use, remote inference, external APIs and operating cost require explicit review. |
@@ -35,7 +35,7 @@ Status terms: **Complete** means supported by implementation and regression evid
 
 **Implemented:** browser-run static shell, vanilla HTML/CSS/JavaScript, UMD modules, local-first operation, and dependency-free Node tests.
 **Dependencies:** none.
-**Evidence:** README run instructions and architecture script-order/UMD sections; the current full suite passes: 411 passed, 0 failed, 0 skipped after Phase 5.1 (2026-12-09).
+**Evidence:** README run instructions and architecture script-order/UMD sections; the current full suite passes: 417 passed, 0 failed, 0 skipped after Phase 5.2 (2026-12-09).
 **Acceptance:** the existing app runs from the documented static entry point; source remains compatible with the project’s no-build constraints.
 
 ### Phase 1 — Task Engine — Complete
@@ -77,7 +77,7 @@ Status terms: **Complete** means supported by implementation and regression evid
 ### Phase 5 — Game Mechanics and Progression — Partially complete; 5.1 complete
 
 **5.1 — Companion Interactions — Complete:** CozyQuest includes an optional keyboard/pointer greeting with rotating friendly responses. State is in memory, resets on mount/teardown and does not affect tasks, rewards or world data. Reduced-motion removes decorative transitions. Evidence: `src/companion.js`, the CozyQuest template, delegated app handler, `tests/companion.test.js`; focused 6 tests and full suite 411 passed, 0 failed on 2026-12-09. Manual browser verification remains unavailable under policy.
-**5.2 — World Editing Improvements — Planned:** improve placement discovery and preview using existing ownership/placement APIs and world-state v2 shape. Acceptance: existing placement validation stays authoritative; reset/rollback/import remain intact.
+**5.2 — World Editing Improvements — Complete:** the coordinate inputs now have a compact 11×9 preview showing the chosen cell and object anchors from the active composed biome; a live status describes the selection. Preview refresh is page-only. Place and move still go through existing validators, and schema, reset, rollback and import behavior are unchanged. Evidence: `app.js`, `index.html`, `styles.css`, `tests/world-placement-preview.test.js`; focused 6 preview checks, shell and decoration tests pass, and full suite passes 417/417 on 2026-12-09. Manual browser verification remains unavailable under policy.
 **5.3 — Economy and Crafting — Planned, invariant gated:** define spending, inventory, acquisition and balance alternatives. Requires approval before changing reward formulas, ledger meaning, inventory or world-state v2.
 **5.4 — Rotation and Map Editing — Planned, schema gated:** scope object rotation and terrain edits, serialization, collision bounds and migrations before adding state fields.
 **Dependencies:** 5.1 is independent and reward-neutral; 5.2 must use existing APIs; 5.3/5.4 require architecture and invariant approval.
@@ -112,7 +112,7 @@ Status terms: **Complete** means supported by implementation and regression evid
 
 ## Autonomous milestone dependency plan
 
-The user mandate authorizes detailed subphase design and implementation. Schema-neutral, local and reversible milestones may proceed. Privacy, external-service, cost and invariant gates remain approval requirements. Phase 4.1 Task Search and Phase 5.1 Companion Interactions are complete. The next non-gated milestone is 5.2 World Editing Improvements, using existing validated ownership and placement APIs.
+The user mandate authorizes detailed subphase design and implementation. Schema-neutral, local and reversible milestones may proceed. Privacy, external-service, cost and invariant gates remain approval requirements. Phases 4.1, 5.1 and 5.2 are complete. Phase 5.3 economy changes remain approval-gated; continue with independent Phase 7.1 local recovery and threat review.
 ## Cross-phase constraints
 
 - Preserve productivity-first use and keep CozyQuest optional.
@@ -134,5 +134,5 @@ The user mandate authorizes detailed subphase design and implementation. Schema-
 ## Suggested execution order
 
 1. Complete browser/device verification for Phase 3.1 and 3.2 when an allowed surface is available; automated suite validation is complete.
-2. Continue with Phase 5.2 World Editing Improvements using existing world-state v2 APIs while mood-history and journal lifecycle decisions remain pending.
+2. Continue with independent Phase 7.1 local recovery and threat review while economy and data-lifecycle decisions remain gated.
 3. Keep Phase 3.3/3.4, recurrence, social, production hosting and AI data use behind their documented approval gates.
