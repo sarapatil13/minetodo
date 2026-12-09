@@ -2,6 +2,8 @@
 
 ## Operating mode
 
+- Follow the user Full Autonomous Product Development Mandate: define and implement roadmap subphases continuously; continue unrelated work while a significant privacy, external-service, cost or invariant decision is pending.
+
 - Repository: C:/Users/Dell/Desktop/Resume_projects/cozyquest-mvp.
 - Use the Desktop local shell for implementation when Codex CLI subprocess execution is unavailable. Report delegation only when the CLI task actually runs and include its output and exit code.
 - Verify Git state and current requirements at the start of every milestone. Work sequentially in a feature branch; do not allow concurrent writers.
@@ -16,8 +18,8 @@
 - Persistent mood history and its retention, deletion, export and data-ownership behavior remain a product/privacy decision.
 - Existing untracked AGENTS.md was preserved and excluded from staging.
 - Codex CLI 0.174.0-alpha.17 launches, but its command runner reported: Failed to create unified exec process: app runtime provisioning service is unavailable; refusing helper fallback. Desktop shell access through reviewed elevated calls works. No permissions or saved configuration were changed.
-- Focused tests pass (6); complete suite passes (391), re-run on 2026-12-08. Manual browser verification is blocked because the policy rejects local file URLs and forbids alternate routes to the same page.
+- Phase 3.1 tests: focused 6 and full 391 passed. Phase 3.2 tests: focused 6 and full 397 passed on 2026-12-09. Manual browser verification remains blocked by policy.
 
-## Next action after Phase 3.1
+## Next action after Phase 3.2
 
-No additional implementation milestone has sufficiently specific approved acceptance criteria in the current roadmap. Continue with requirements work when a milestone has a clear scope. Persistent mood history needs lifecycle/privacy decisions before implementation. Revisit manual browser verification only when an allowed surface can open the local app without bypassing policy.
+Proceed with Phase 4.1 Task Search as a schema-neutral, in-memory improvement. Continue the remaining roadmap autonomously while keeping mood history, journaling, recurrence, external infrastructure and AI data processing behind their documented approval gates. Revisit browser verification only when an allowed surface can open the local app without bypassing policy.

@@ -1,6 +1,6 @@
 # Minetodo Project Roadmap
 
-**Verified:** 2026-12-08
+**Verified:** 2026-12-09
 **Phase 3.1 baseline:** c7050ee on main (origin/main)
 **Current branch:** feature/phase-3.1-mood-checkin
 **Scope:** Phases 0–8 from the project handoff, reconciled against the checked-in implementation, tests, Git history, README, PRD, architecture guide, and current AGENTS.md.
@@ -14,20 +14,20 @@ Status terms: **Complete** means supported by implementation and regression evid
 | 0 — Foundation | Complete | Static vanilla app, UMD modules, local-first storage, and test baseline exist. |
 | 1 — Task Engine | Complete | CRUD, reward matrix, permanent ledger, validation/migration, transfer and persistence tests are implemented. |
 | 2 — Living World / CozyQuest | Complete | Phases 2.1–2.8 are implemented and covered by world, shell, lifecycle and responsive tests; latest history includes stabilization and documentation commits. |
-| 3 — Self-care and Focus | Partially complete | Focus timer and Self-care task label predate Phase 3. Subphase 3.1 Mood Check-In is implemented as an ephemeral five-choice check-in. Persistent mood history, journaling, breathing/relaxation and additional workflows remain unimplemented and need product/privacy decisions. |
-| 4 — Advanced Task Management | Not started; needs clarification | Project is a task type label; no approved advanced project workflow, scheduling model or task organization requirements were found. |
-| 5 — Game Mechanics and Progression | Partially complete; expansion needs clarification | XP progression, milestones, biomes, decoration acquisition and placement exist in Phase 2. Future expansion is only directional; no approved Phase 5 feature set or criteria were found. |
-| 6 — Social Features | Not started; needs architectural decisions | No accounts, friend visits, synchronization or collaboration are implemented. Identity, privacy, permissions and data ownership are unresolved. |
-| 7 — Production Readiness | Partially complete; architecture decisions required | Local validation, recovery, accessibility and hermetic tests exist. Backend/API, database, authentication, cloud sync, CI/CD, deployment and monitoring are absent. |
-| 8 — Intelligence and AI | Not started; needs product/privacy decisions | Analytics, estimation, prediction, recommendations, natural-language task creation, intelligent scheduling and an adaptive companion are absent. AI is optional in current principles and no external API is required or approved. |
+| 3 — Self-care and Focus | Partially complete | Focus timer and Self-care task label predate Phase 3. Subphases 3.1 Mood Check-In and 3.2 Guided Breathing Pause are implemented as ephemeral, reward-neutral dashboard tools. Persistent mood history, journaling and recurrence remain gated by data-lifecycle or schema decisions. |
+| 4 — Advanced Task Management | Not started; execution plan defined | Start with schema-neutral task search and combined filtering. Project entities, tags, dependencies, reminders and recurrence require separate data-model and behavior decisions. |
+| 5 — Game Mechanics and Progression | Partially complete; execution plan defined | Existing progression is complete. Planned work begins with optional non-persistent companion interactions; economy, crafting and world-editor schema changes are gated. |
+| 6 — Social Features | Not started; architecture gated | Identity, consent, access control, data ownership, sync conflicts, hosting and deletion rules must be approved before implementation. |
+| 7 — Production Readiness | Partially complete; execution plan defined | Local validation, recovery, accessibility and hermetic tests exist. Threat-model and local recovery review can proceed; CI provider, deployment, backend and monitoring require architecture/cost approval. |
+| 8 — Intelligence and AI | Not started; privacy and service gated | First propose consent-aware local insights and deterministic planning. Mood/task-history use, remote inference, external APIs and operating cost require explicit review. |
 
 ## Subphase inventory
 
 - Phases 0 and 1: the handoff provides phase-level scope but no numbered subphases; both are complete.
 - Phase 2: 2.1 isometric rendering, 2.2 world grid/tiles, 2.3 camera/navigation, 2.4 object inspection, 2.5 XP progression, 2.6 persistence, 2.7 decorations/biomes, and 2.8 dashboard/integration are complete.
-- Phase 3: 3.1 Mood Check-In is complete. Further items are candidate work only; no approved numbering or acceptance criteria exist.
-- Phases 4–7: no numbered subphases are defined in the handoff; detailed requirements are pending.
-- Phase 8: 8.1 analytics/behavioral insights, 8.2 duration estimation, 8.3 workload/deadline prediction, 8.4 recommendations, 8.5 AI task assistant/NL entry, 8.6 intelligent scheduling and planning, and 8.7 adaptive CozyQuest companion are not started. Criteria, data/privacy constraints and dependencies remain to be defined.
+- Phase 3: 3.1 Mood Check-In and 3.2 Guided Breathing Pause are complete. 3.3 mood history, 3.4 journaling and 3.5 recurrence are planned but have data-lifecycle or schema approval gates.
+- Phases 4–7: subphases and acceptance criteria are defined below. Schema, infrastructure, identity and cost decisions remain gated where noted.
+- Phase 8: 8.1 consent/data boundary, 8.2 local insights, 8.3 duration/workload estimates, 8.4 recommendations, 8.5 natural-language task entry, 8.6 intelligent scheduling and 8.7 adaptive companion are planned; see the detailed section below for acceptance and approval gates.
 
 ## Phase detail
 
@@ -35,7 +35,7 @@ Status terms: **Complete** means supported by implementation and regression evid
 
 **Implemented:** browser-run static shell, vanilla HTML/CSS/JavaScript, UMD modules, local-first operation, and dependency-free Node tests.
 **Dependencies:** none.
-**Evidence:** README run instructions and architecture script-order/UMD sections; the current full suite passes: 391 passed, 0 failed, 0 skipped (re-run 2026-12-08).
+**Evidence:** README run instructions and architecture script-order/UMD sections; the current full suite passes: 397 passed, 0 failed, 0 skipped (re-run 2026-12-09).
 **Acceptance:** the existing app runs from the documented static entry point; source remains compatible with the project’s no-build constraints.
 
 ### Phase 1 — Task Engine — Complete
@@ -53,48 +53,66 @@ Status terms: **Complete** means supported by implementation and regression evid
 
 ### Phase 3 — Self-care and Focus — Partially complete
 
-**Existing pieces:** focus timer in src/focusTimer.js, the Self-care task type, and Phase 3.1 Mood Check-In.
-**3.1 — Mood Check-In — Complete:** five labels (Very low, Low, Okay, Good, Great); one replaceable selection held in page memory; selection clears on reload; no free text, mood history, storage, export/import, analytics or rewards; accessible pressed state and polite feedback. Evidence: src/moodCheckin.js, app.js, index.html, styles.css, tests/mood-checkin.test.js.
-**Candidate later work (not approved subphases):** persisted mood history, journaling/reflection, breathing/relaxation and additional self-care workflows. The handoff does not define their requirements or numbered subphases.
-**Dependencies:** mood history would need retention, deletion, export/backup and data-ownership requirements. Keep the focus timer single-instance and reward-neutral.
-**Open decisions:** whether to retain history and what its lifecycle is; whether habits gain recurrence semantics. No task schema, reward, world-state or backup/recovery changes are included in 3.1.
-**Acceptance criteria for 3.1:** (1) show the five documented mood choices; (2) allow replacing a choice; (3) expose selection through keyboard-accessible buttons and aria-pressed; (4) announce brief feedback accessibly; (5) keep the value only in memory and clear it on reload; (6) collect no notes or analytics; (7) do not award or alter rewards; (8) pass focused and complete tests.
+**Existing pieces:** focus timer in src/focusTimer.js, the Self-care task type, and Phase 3.1/3.2.
+**3.1 — Mood Check-In — Complete:** five labels (Very low, Low, Okay, Good, Great); one replaceable selection held in page memory; clears on reload; no free text, mood history, storage, export/import, analytics or rewards. Evidence: src/moodCheckin.js, app.js, index.html, styles.css, tests/mood-checkin.test.js.
+**3.2 — Guided Breathing Pause — Complete:** dashboard visual cue with user-controlled start/stop; state stays in memory; no stored logs, task/reward changes, analytics or additional JavaScript timer; reduced-motion disables animation while text remains. Evidence: src/breathingPause.js, app.js, index.html, styles.css, tests/breathing-pause.test.js.
+**3.3 — Mood History — Planned, approval gated:** at most one rating per local date, same-date replacement, clear-all control, no free text or rewards. Before persistence, approve retention, deletion, export/backup inclusion and data ownership; then implement validated local storage and transfer behavior as a separately reviewed data domain.
+**3.4 — Private Reflection — Planned, privacy gated:** optional free-text reflection stored locally only after explicit approval of data lifecycle, deletion, backup/export, privacy wording and maximum size. No analytics or automatic inference.
+**3.5 — Habit Scheduling — Planned, schema gated:** define recurrence rules, generated instances, timezone/DST behavior, missed occurrences, edit/delete semantics, calendar display, rewards and migration. Requires approval because it changes task schema, storage and backups.
+**Dependencies:** 3.3/3.4 require data-lifecycle approval; 3.5 requires task-schema and recurrence approval. Keep focus timing single-instance and all self-care tools reward-neutral.
+**Acceptance criteria for 3.1:** (1) five documented choices; (2) replace a choice; (3) keyboard-accessible buttons and aria-pressed; (4) polite feedback; (5) memory only and clears on reload; (6) no notes/analytics; (7) no rewards; (8) focused and full tests.
+**Acceptance criteria for 3.2:** (1) visible start/stop breathing cue; (2) accessible pressed toggle and polite status; (3) comfortable-pace and stop-anytime copy; (4) no health claims, persistence, export, analytics or rewards; (5) no extra JavaScript timer; (6) reduced-motion disables animation but preserves instructions; (7) focused and full tests.
 
-**Verification limitation:** the manual browser check is blocked because the browser policy rejects local file URLs and disallows alternate routes. Automated checks do not verify visual rendering.
+**Verification limitation:** manual browser checks remain unavailable because the browser policy rejects local file URLs and disallows alternate routes. Automated checks do not prove visual rendering.
 
-### Phase 4 — Advanced Task Management — Not started; needs clarification
+### Phase 4 — Advanced Task Management — Not started; execution plan defined
 
-**Existing pieces:** basic CRUD, filters, optional local date and a Project task label.
-**Potential gaps:** richer project grouping, task organization, scheduling and planning have no agreed semantics.
-**Dependencies:** written requirements and interaction decisions; preserve current optional-date behavior and avoid implying automatic recurrence.
-**Acceptance criteria:** **not yet defined**. Inventory desired workflows and define behavior and migration impact before selecting a subphase.
+**4.1 — Task Search — Planned next:** add accessible, in-memory title search combined with current status/date filters. Clear restores the full filtered list; preserve ordering and task schema. Acceptance: case-insensitive partial matching, correct combined filters, clear/empty states, keyboard use, no storage and focused/full tests.
+**4.2 — Project Grouping — Planned, schema gated:** define project identity, naming, membership, deletion/archival and transfer. Acceptance: create, rename, filter and archive projects without losing task or reward history. Requires schema migration and approval.
+**4.3 — Task Organization — Planned, schema gated:** evaluate sections/tags after project grouping; specify ordering, uniqueness, filtering and backup compatibility. Acceptance: metadata validates/imports without changing reward invariants.
+**4.4 — Scheduling and Reminders — Planned, behavior gated:** clarify due-date meaning, local timezone, overdue display, notification consent and permission fallback. No notifications or recurrence until approved. Acceptance: scheduled tasks display consistently and never silently generate duplicates.
+**4.5 — Recurrence — Planned, task-schema gated:** coordinate with Phase 3.5; define templates, occurrence identity, completion rewards and DST/missed-instance rules before storage or calendar changes.
+**Dependencies:** 4.1 is schema-neutral and may proceed autonomously; later subphases require written decisions and migration/permission review.
 
-### Phase 5 — Game Mechanics and Progression — Partially complete; expansion needs clarification
+### Phase 5 — Game Mechanics and Progression — Partially complete; execution plan defined
 
-**Existing pieces:** permanent reward loop, derived levels/stages/milestones, typed unlock catalog, decorations, ownership, placements and biomes.
-**Potential future direction:** extend interaction/progression only after core-loop validation. README/PRD list crafting, a shop/spending economy, companion interactions, object rotation and a full map editor as unimplemented. These are proposals, not approved scope.
-**Dependencies:** validated product need; changes to rewards, task schema or world-state v2 require explicit approval and a reviewed migration/test plan.
-**Acceptance criteria:** **not yet defined** for Phase 5 additions.
+**5.1 — Companion Interactions — Planned:** optional cosmetic, non-persistent interactions in CozyQuest with no task/reward effects. Acceptance: keyboard/pointer usable, reduced-motion safe, world lifecycle cleanup verified.
+**5.2 — World Editing Improvements — Planned:** improve placement discovery and preview using existing ownership/placement APIs and world-state v2 shape. Acceptance: existing placement validation stays authoritative; reset/rollback/import remain intact.
+**5.3 — Economy and Crafting — Planned, invariant gated:** define spending, inventory, acquisition and balance alternatives. Requires approval before changing reward formulas, ledger meaning, inventory or world-state v2.
+**5.4 — Rotation and Map Editing — Planned, schema gated:** scope object rotation and terrain edits, serialization, collision bounds and migrations before adding state fields.
+**Dependencies:** 5.1 is independent and reward-neutral; 5.2 must use existing APIs; 5.3/5.4 require architecture and invariant approval.
 
-### Phase 6 — Social Features — Not started
+### Phase 6 — Social Features — Not started; architecture gated
 
-**Unimplemented:** accounts, friend visits, collaboration, shared worlds and sync.
-**Dependencies/decisions:** identity, consent, visibility, permissions, blocking/reporting expectations, synchronization, ownership, offline conflict behavior and data deletion.
-**Acceptance criteria:** **not yet defined**. Do not start implementation until product and privacy requirements are approved.
+**6.1 — Identity and Privacy Design:** specify account identity, visibility, consent, ownership, deletion, blocking/reporting, offline behavior and export. Deliver a reviewed architecture/threat model; do not upload product data.
+**6.2 — Private Sync:** only after approval of provider, cost, authentication, encryption, conflict rules and retention.
+**6.3 — Friend Invitations and Access:** explicit invitation/revocation model; private by default; read-only permissions by default.
+**6.4 — Visits and Collaboration:** only after access control, moderation, abuse response and deletion semantics are approved.
+**Acceptance:** every social action has explicit consent/authorization; revoked access takes effect; offline conflict outcomes are documented and tested.
 
-### Phase 7 — Production Readiness — Partially complete; architecture decision required
+### Phase 7 — Production Readiness — Partially complete; execution plan defined
 
-**Existing foundation:** local-first operation, input/persisted-data validation, quarantine, backup/import, rollback/recovery, responsive/accessibility safeguards and a hermetic test suite.
-**Unimplemented:** backend/API, database, authentication/authorization, cloud synchronization, CI/CD, deployment and monitoring. No framework or required cloud service exists.
-**Dependencies/decisions:** first define target deployment, threat model, data classification, ownership, availability, cost and offline behavior.
-**Acceptance criteria:** **not yet defined**. Produce and review an architecture/tradeoff proposal before introducing backend or cloud dependencies.
+**7.1 — Local Security and Resilience Review:** inventory trust boundaries, input surfaces, storage failure modes and recovery paths; prioritize fixes preserving local-first behavior.
+**7.2 — Backup and Recovery UX:** improve validation and recovery guidance without changing import-before-write, absent-world preservation, rollback or recovery-marker guarantees.
+**7.3 — CI Validation:** select a provider and least-privilege workflow. Approval is required before enabling an external service or credentials.
+**7.4 — Deployment Architecture:** compare static hosting and backend options, costs, ownership, security headers, offline and rollback behavior; obtain approval before infrastructure.
+**7.5 — Release Operations:** define versioning, monitoring, incident response, support and data deletion before production deployment.
+**Acceptance:** tests are reproducible; recovery behavior is documented and verified; no external service, credential or cost is introduced without approval.
 
-### Phase 8 — Intelligence and AI — Not started
+### Phase 8 — Intelligence and AI — Not started; privacy and service gated
 
-**Planned directions:** analytics and behavioral insights; duration estimation; workload/deadline prediction; recommendations; optional natural-language task assistant; intelligent scheduling; adaptive CozyQuest companion.
-**Dependencies/decisions:** user consent, data minimization, explainability, local versus remote processing, retention, model quality, failure behavior and operating cost. Current principles favor optional AI and no unnecessary external API.
-**Acceptance criteria:** **not yet defined** per milestone. Establish measurable, user-facing requirements and privacy constraints before implementation.
+**8.1 — Consent and Data Boundary:** specify opt-in, minimization, retention and local versus remote processing before analysis features.
+**8.2 — Local Insights:** deterministic task/workload summaries; no mood inference, external transmission or persisted analytics without approval.
+**8.3 — Duration Estimation and Workload Forecasting:** explainable estimates with user override; define inputs, uncertainty and retention before using personal history.
+**8.4 — Recommendations and Planning:** suggestions remain optional and never edit tasks/schedules without confirmation.
+**8.5 — Natural-Language Task Entry:** compare local constrained parsing with remote model APIs; external API, cost, privacy and failure behavior require approval.
+**8.6 — Intelligent Scheduling:** preserve user control; approve automatic rescheduling, notifications or recurrence before implementing.
+**8.7 — Adaptive Companion:** optional cosmetic adaptation only after approval of data use and retention.
+**Acceptance:** outputs are explainable, optional, uncertainty-aware and consent-controlled; app remains usable offline; no paid API or personal-data transmission without approval.
 
+## Autonomous milestone dependency plan
+
+The user mandate authorizes detailed subphase design and implementation. Schema-neutral, local and reversible milestones may proceed. Privacy, external-service, cost and invariant gates remain approval requirements. The next milestone after Phase 3.2 is 4.1 Task Search; independent work may proceed while data-lifecycle decisions are pending.
 ## Cross-phase constraints
 
 - Preserve productivity-first use and keep CozyQuest optional.
@@ -107,7 +125,7 @@ Status terms: **Complete** means supported by implementation and regression evid
 
 ## Audit risks and open decisions
 
-1. The current requirements docs describe Phase 2.8 behavior, not a detailed Phase 3–8 feature backlog.
+1. Phase 3–8 now have a sequenced milestone plan; some work remains gated by privacy, schema, infrastructure or cost decisions.
 2. Phase 3 could involve sensitive personal data; storage, retention, export, deletion and privacy need explicit requirements.
 3. Local `master` points to the initial MVP commit and differs substantially from `main`; it remains unmerged. Do not merge or delete it without a deliberate decision.
 4. The working tree has an untracked `AGENTS.md`; preserve and review it before any future commit.
@@ -115,6 +133,6 @@ Status terms: **Complete** means supported by implementation and regression evid
 
 ## Suggested execution order
 
-1. Complete browser/device verification for Phase 3.1, then commit the reviewed milestone locally.
-2. Decide whether mood history is wanted; if so, approve retention, deletion, export/backup and data-ownership behavior before implementation.
-3. Define requirements and criteria for later Phase 3 self-care work and Phases 4–8 before scheduling implementation; resolve architecture/privacy choices before Phase 6 or 7 work.
+1. Complete browser/device verification for Phase 3.1 and 3.2 when an allowed surface is available; automated suite validation is complete.
+2. Continue with schema-neutral Phase 4.1 Task Search while mood-history and journal lifecycle decisions remain pending.
+3. Keep Phase 3.3/3.4, recurrence, social, production hosting and AI data use behind their documented approval gates.

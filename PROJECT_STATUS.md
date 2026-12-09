@@ -1,12 +1,12 @@
 # Minetodo Project Status
 
-**Audit date:** 2026-12-08
-**Current phase:** Phase 3 in progress.
-**Completed milestone:** Phase 3.1 Mood Check-In.
+**Audit date:** 2026-12-09
+**Current phase:** Phase 4 planned; Phase 3 has approval-gated follow-on work.
+**Completed milestones:** Phase 3.1 Mood Check-In; Phase 3.2 Guided Breathing Pause.
 **Verified implementation commit:** 55a2137 — feat: add ephemeral mood check-in.
 **Validation record commit:** b81356b — docs: record Phase 3.1 validation.
 **Branch:** feature/phase-3.1-mood-checkin.
-**Working tree:** the milestone is committed; the pre-existing untracked AGENTS.md remains untouched and excluded.
+**Repository note:** the pre-existing untracked AGENTS.md remains untouched and excluded from commits.
 
 ## Verification
 
@@ -16,7 +16,8 @@
 - The task and world-state schemas, reward rules, and import/recovery paths are unchanged.
 - Baseline suite before implementation: 385 passed, 0 failed.
 - Focused Phase 3.1 suite: 6 passed, 0 failed.
-- Full post-change suite: 391 passed, 0 failed, 0 skipped; re-run on 2026-12-08 also passed.
+- Phase 3.1 full suite: 391 passed, 0 failed, 0 skipped; re-run on 2026-12-08 also passed.
+- Phase 3.2 focused suite: 6 passed, 0 failed; full suite: 397 passed, 0 failed, 0 skipped on 2026-12-09.
 - Staged diff whitespace check passed before commit.
 - Browser verification: blocked. Browser policy rejected the local file URL (allowed protocols: http and https) and explicitly disallowed alternate routes; no workaround was attempted.
 - Codex CLI 0.174.0-alpha.17 launches, but its command runner reported: Failed to create unified exec process: app runtime provisioning service is unavailable; refusing helper fallback. The CLI process exited 0 while its attempted shell command exited -1 and the requested task failed. No configuration or permission settings were changed.
@@ -39,22 +40,31 @@
 - Added a pure UMD module and six focused tests.
 - Updated README.md, PRODUCT_REQUIREMENTS.md, ARCHITECTURE.md, PROJECT_ROADMAP.md and AUTONOMY.md.
 
+## Phase 3.2 implementation
+
+- Added an optional dashboard breathing pause with a visual cue and explicit start/end control.
+- State exists only in page memory; the feature adds no storage, export, analytics, task changes or rewards.
+- CSS animation adds no JavaScript timer to the existing focus widget.
+- Added reduced-motion handling, pace-neutral instructions, aria-pressed state and polite status.
+- Added a pure UMD module and six focused tests.
+- Manual browser validation remains blocked by the existing local-file browser policy.
+
 ## Current implementation summary
 
 - Phases 0, 1 and 2.1–2.8 are complete.
-- Phase 3.1 implementation and automated validation are complete; manual browser verification remains blocked.
+- Phase 3.1 and 3.2 implementation and automated validation are complete; manual browser verification remains blocked.
 - Persistent mood history and its retention, deletion, backup/export and ownership behavior remain undecided.
-- Other later phase scope is recorded in PROJECT_ROADMAP.md.
+- Phase 4.1 Task Search is next; the full Phase 3–8 sequence and its decision gates are recorded in PROJECT_ROADMAP.md.
 
 ## Next steps
 
 1. Revisit the browser check only when an allowed browser surface can open the local app without bypassing policy.
-2. Define data lifecycle and privacy requirements before implementing persistent mood history.
-3. Continue with other roadmap work only when its requirements and acceptance criteria are clear.
+2. Continue with schema-neutral Phase 4.1 Task Search while the mood-history and journaling data-lifecycle choices remain pending.
+3. Do not introduce social accounts, paid services, task-schema changes, reward changes or world-state v2 changes without the documented approvals.
 
 ## Git and handoff notes
 
-- Commit 55a2137 is local and unpushed.
+- Phase 3.1 and 3.2 milestone changes are committed locally and unpushed.
 - No GitHub push, merge, branch deletion, deployment or external service changes were made.
 - No user data, secrets or browser-local app data were accessed.
 - The old local master branch remains untouched and unmerged.

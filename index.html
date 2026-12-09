@@ -95,6 +95,15 @@
 
           <aside class="widget-stack">
             <article class="widget progress-card card"><div class="card-title"><span>YOUR PROGRESS</span><span>✨</span></div><div class="level-line"><b id="level-name">Seedling</b><span id="level-progress-text">0 / 100 XP</span></div><div class="progress-track"><div id="xp-bar" class="progress-fill"></div></div><p class="muted" id="next-level">100 XP to Sprout</p><div id="world-growth" class="world-growth"><div class="world-growth-heading"><b id="world-stage-name">Starting Meadow</b><span id="world-stage-xp">0 XP</span></div><p id="world-next-unlock" class="world-growth-next">Next world feature at 100 XP: wildflowers appear</p><div id="world-growth-features" class="world-growth-features">The meadow is resting.</div><div id="world-growth-event" class="world-growth-event" hidden></div></div><p id="world-progress-status" class="sr-only" role="status" aria-live="polite"></p><div class="stat-grid"><div><b id="coins">0</b><small>🪙 Coins</small></div><div><b id="wood">0</b><small>🪵 Wood</small></div><div><b id="stone">0</b><small>🪨 Stone</small></div><div><b id="iron">0</b><small>⛏️ Iron</small></div></div></article>
+            <article class="widget breathing-widget card" id="breathing-widget" data-state="idle">
+              <div class="card-title"><span>BREATHING PAUSE</span><span aria-hidden="true">🌿</span></div>
+              <h3>A small pause, at your pace</h3>
+              <p class="muted">Take a moment to follow a gentle visual rhythm. There is no score or target.</p>
+              <div class="breathing-visual" aria-hidden="true"><span class="breathing-orb"></span></div>
+              <p class="breathing-instruction">As the circle grows, breathe in; as it shrinks, breathe out. Use a pace that feels comfortable.</p>
+              <button type="button" class="secondary-btn breathing-toggle" id="breathing-toggle" aria-pressed="false">Start pause</button>
+              <p class="breathing-status" id="breathing-status" role="status" aria-live="polite">The breathing pause is ready whenever you are.</p>
+            </article>
             <article class="widget mood-widget card" id="mood-widget">
               <div class="card-title"><span>MOOD CHECK-IN</span><span aria-hidden="true">☁️</span></div>
               <h3>How are you feeling right now?</h3>
@@ -206,5 +215,6 @@
 <script src="src/focusTimer.js"></script>
 <script src="src/flowers.js"></script>
 <script src="src/moodCheckin.js"></script>
+<script src="src/breathingPause.js"></script>
 <script src="app.js"></script>
 </body></html>

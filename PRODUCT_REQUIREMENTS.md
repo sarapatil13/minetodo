@@ -38,6 +38,7 @@ This remains a product hypothesis. It should be validated with conversations abo
 - Monthly task calendar with month navigation, today and task-date markers, quick add and a clear-filter control.
 - Pomodoro and custom focus timers with in-widget feedback.
 - Mood check-in with five nonjudgmental choices, held in page memory only.
+- Optional breathing pause with a CSS visual cue, user-controlled start/stop and no stored session data.
 - Decorative flowers beside completed task titles.
 - JSON export/import, local backup keys and recovery handling.
 
@@ -53,7 +54,7 @@ This remains a product hypothesis. It should be validated with conversations abo
 
 ### Explicitly not implemented
 
-Accounts, cloud sync, friend visits or collaborative worlds, voice input, automatic recurrence, AI suggestions, analytics, saved mood history, journaling/reflection, breathing/relaxation and other dedicated self-care workflows, companion interactions, shop/spending economy, crafting, object rotation, full map editor, real-time 3D movement, flower inventory/collection scoring and competitive mechanics.
+Accounts, cloud sync, friend visits or collaborative worlds, voice input, automatic recurrence, AI suggestions, analytics, saved mood history, journaling/reflection and other dedicated self-care workflows, companion interactions, shop/spending economy, crafting, object rotation, full map editor, real-time 3D movement, flower inventory/collection scoring and competitive mechanics.
 
 Task types named **Daily habit** and **Recurring task** are labels only. No automatic recurrence engine or recurring calendar generation exists.
 
@@ -158,7 +159,9 @@ Flowers are decorative only and never enter the reward calculation.
 - The app owns one 250 ms interval. It updates timer DOM only and is cleared on pause, reset, completion and `pagehide`; `pageshow` resynchronizes the UI from the timer model.
 - Timer state is memory-only. Completion feedback stays in the widget and awards no XP, coins, resources or rewards.
 
-## 10. Mood Check-In (Phase 3.1)
+## 10. Self-care
+
+### Mood Check-In (Phase 3.1)
 
 - The dashboard presents five nonjudgmental choices: Very low, Low, Okay, Good and Great.
 - A user may change the current selection at any time. The latest selection is held in page memory and cleared on reload or close.
@@ -167,6 +170,14 @@ Flowers are decorative only and never enter the reward calculation.
 - Buttons expose selection with aria-pressed; the choice group is labelled and feedback uses a polite live region.
 - This scope deliberately avoids persistence. A future mood-history feature requires a separate product/privacy decision covering retention, deletion, backup/export and data ownership.
 
+### Guided Breathing Pause (Phase 3.2)
+
+- The dashboard offers an optional visual cue that gently grows and shrinks while active.
+- The user starts and ends the cue with a keyboard-accessible toggle that exposes its pressed state and announces status politely.
+- The fixed visual cycle is nonessential. Reduced-motion preferences disable the animation while leaving written instructions and controls available.
+- Instructions invite a comfortable personal pace and stopping at any time. The app makes no medical or treatment claims.
+- Session state exists only in page memory. It creates no log, localStorage entry, export field, analytics event, reward or additional JavaScript timer.
+- This is a short pause, not a breathing measurement or clinical exercise.
 ## 11. CozyQuest
 
 ### World structure
@@ -229,7 +240,7 @@ Run the complete hermetic suite from the repository root:
 node --test
 ```
 
-Automated coverage includes the 12-combination reward matrix, formulas, invariant and stress cases, task lifecycle, date validation, migration, storage validation and quarantine, backup pruning, export/import rejection, script order and shell contracts, calendar generation, timer lifecycle, flower determinism and bloom contracts, world geometry and rendering, camera and interaction semantics, progression, world-state validation, two-domain commits and recovery, unlocks, biomes and decorations.
+Automated coverage includes the 12-combination reward matrix, formulas, invariant and stress cases, task lifecycle, date validation, migration, storage validation and quarantine, backup pruning, export/import rejection, script order and shell contracts, calendar generation, timer lifecycle, ephemeral breathing-pause state and UI contracts, flower determinism and bloom contracts, world geometry and rendering, camera and interaction semantics, progression, world-state validation, two-domain commits and recovery, unlocks, biomes and decorations.
 
 Browser regression is manual: task CRUD and reload, filters, calendar and quick add, focus lifecycle, repeated CozyQuest entry/exit, canvas controls, decoration actions, reset, export/import, responsive widths, keyboard focus and reduced motion.
 
@@ -259,10 +270,11 @@ These decisions remain in force unless explicitly revised:
 9. Exports/imports validate before writing and keep pre-existing backups limited to three per domain.
 10. `node --test` passes after any change.
 11. Phase 3.1 offers five choices, supports replacing a choice, is keyboard/screen-reader accessible, awards no rewards, and stores no mood information outside page memory.
+12. Phase 3.2 breathing pause has a user-controlled start/stop, a polite status, no persisted state or extra timer, and reduced-motion-safe visuals.
 
 ## 16. Roadmap and open decisions
 
-These are later stages, not commitments in the current product:
+These milestones are planned under the full autonomous development mandate. Significant privacy, infrastructure, cost and invariant decisions remain explicit gates:
 
 - Validate the task/reward loop with real users and improve confusing interactions.
 - Add an in-app migration report and an undo/history view.

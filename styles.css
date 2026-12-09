@@ -2395,3 +2395,69 @@ legend {
   }
 }
 
+
+/* Phase 3.2: optional, nonessential visual breathing cue. */
+.breathing-widget h3 {
+  margin: 0.2rem 0 0.45rem;
+}
+
+.breathing-visual {
+  display: grid;
+  place-items: center;
+  min-height: 7.25rem;
+  margin: 0.75rem 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: radial-gradient(circle, rgba(221, 239, 223, 0.85), rgba(239, 246, 237, 0.35) 68%, transparent 70%);
+}
+
+.breathing-orb {
+  display: block;
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f7fff1, #9ac99a 68%, #6eaa7a);
+  box-shadow: 0 8px 24px rgba(79, 126, 84, 0.2);
+}
+
+.breathing-widget[data-state="active"] .breathing-orb {
+  animation: breathing-pulse 8s ease-in-out infinite;
+}
+
+.breathing-instruction,
+.breathing-status {
+  margin: 0.5rem 0;
+  line-height: 1.5;
+}
+
+.breathing-status {
+  min-height: 1.5em;
+  color: var(--muted, #66715f);
+  font-size: 0.9rem;
+}
+
+.breathing-toggle {
+  width: 100%;
+}
+
+.breathing-toggle:focus-visible {
+  outline: 3px solid var(--accent, #5b8c60);
+  outline-offset: 3px;
+}
+
+@keyframes breathing-pulse {
+  0%, 100% { transform: scale(0.82); opacity: 0.78; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@media (max-width: 1180px) {
+  .breathing-widget {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breathing-widget .breathing-orb {
+    animation: none;
+  }
+}

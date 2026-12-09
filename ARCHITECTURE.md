@@ -61,6 +61,7 @@ src/calendar.js
 src/focusTimer.js
 src/flowers.js
 src/moodCheckin.js
+src/breathingPause.js
 app.js
 ```
 
@@ -70,7 +71,7 @@ Important order constraints:
 - `src/world/content.js` loads before the public world adapter.
 - `src/worldState.js` loads before `src/world/decorations.js`, `src/stateCommit.js` and `app.js`.
 - `src/progressionConfig.js` loads before world progression and `app.js`.
-- `src/calendar.js`, `src/focusTimer.js`, `src/flowers.js` and `src/moodCheckin.js` load before `app.js`.
+- Calendar, focus timer, flowers, mood check-in and breathing-pause scripts load before app.js.
 - `src/transfer.js` is loaded before `src/worldState.js` on purpose: it resolves the world validator lazily at export/import time instead of at script evaluation time.
 - `app.js` is always last.
 
@@ -91,6 +92,7 @@ A test in `tests/app-shell.test.js` checks that every script is loaded exactly o
 | `src/focusTimer.js` | Pure timestamp-based timer state with injectable clock |
 | `src/flowers.js` | Pure deterministic decorative flower assignment |
 | `src/moodCheckin.js` | Pure in-memory mood choice state; no storage or side effects |
+| `src/breathingPause.js` | Pure in-memory start/stop state and user-facing status copy |
 
 ### Persistence and world orchestration
 
@@ -252,15 +254,20 @@ Lifecycle rules:
 
 Render discipline in `app.js`:
 
-- `render()` calls `renderStats()`, `renderCalendar()`, `renderTasks()`, `renderBiomeControls()` and `renderDecorationControls()`.
+- `render()` calls `renderStats()`, `renderMoodCheckin()`, `renderBreathingPause()`, `renderCalendar()`, `renderTasks()`, `renderBiomeControls()` and `renderDecorationControls()`.
 - Calendar selection calls only `renderCalendar()` and `renderTasks()`.
 - The focus interval calls only `updateFocusUI()`; it never calls `render()` or rebuilds the task list.
 - Bloom IDs are consumed by the next renderTasks(), so unrelated renders do not replay animations.
 - Mood selection is in-memory UI state. The mood module has no DOM, storage, timer or listener access; the app updates only the mood widget when a choice changes.
+- The breathing pause is also page-only. Its pure module manages toggle state; CSS supplies the optional cue, with reduced motion disabling it. It shares no JavaScript timer with the focus widget.
 
 ### Phase 3.1 Mood Check-In
 
 src/moodCheckin.js exposes five frozen labels and immutable helpers to create and update the current selection. app.js owns the selection for the page lifetime and renders it in the persistent dashboard shell. A reload starts with no selection. Mood state is excluded from the task/world commit path and backup format; adding history requires a separate retention, deletion and export decision.
+
+### Phase 3.2 Guided Breathing Pause
+
+src/breathingPause.js exposes immutable in-memory toggle state and status copy. app.js updates only the widget and its aria-pressed/status text. The visual cue uses a CSS animation rather than a JavaScript timer. A reduced-motion media query removes the animation, and the written prompt remains available. The feature does not touch task/world commits or backup/import.
 
 ## 9. Persistence and recovery
 
@@ -341,7 +348,7 @@ node --test
 
 There is no test framework dependency and no browser automation. The suite is organized by concern under `tests/`:
 
-- **Pure logic:** rewards, invariants, tasks, storage, transfer, state commits, calendar, timer, ephemeral mood selection, flowers, unlocks, world geometry and progression.
+- **Pure logic:** rewards, invariants, tasks, storage, transfer, state commits, calendar, timer, ephemeral mood and breathing-pause state, flowers, unlocks, world geometry and progression.
 - **Contract tests:** read `index.html`, `styles.css` and `app.js` as text to assert script order, required IDs, CSS hooks, listener counts and render-discipline constraints.
 - **VM-based tests:** execute small extracted functions with injected globals to check routing, growth announcements and date handling.
 - **Failure-injection tests:** use fake `localStorage`-like stores that can fail reads, writes, backups and rollbacks.

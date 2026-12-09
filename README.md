@@ -35,6 +35,7 @@ Phase 2.8 is complete; the current main baseline is `c7050ee`.
 - **A monthly calendar** with previous/next navigation, today and task-date markers, date filtering, a clear-filter control and quick add using the shared task dialog.
 - **A focus timer** with a 25-minute Pomodoro preset, custom durations, start/pause/resume/reset, a progress indicator and in-widget completion feedback.
 - **Mood check-in:** choose one of five nonjudgmental labels for how you feel right now. The selection stays in page memory and clears on reload; the app saves no notes or mood history.
+- **Breathing pause:** start or end an optional visual breathing cue. It stores no session data, makes no health claims and stops moving when reduced motion is preferred.
 - **Flower appreciation:** one deterministic decorative flower beside each completed task title, with a one-time bloom on completion.
 - **Backup and restore:** JSON export/import with validation, confirmation summaries and timestamped local backup keys.
 - Responsive layouts and accessible controls for desktop, tablet, mobile and narrow-mobile widths.
@@ -168,6 +169,7 @@ src/calendar.js               pure local-month generation and task/date mapping
 src/focusTimer.js             pure timestamp-based Pomodoro/custom timer state
 src/flowers.js                pure deterministic decorative flower assignment
 src/moodCheckin.js             pure ephemeral mood selection state
+src/breathingPause.js          pure ephemeral breathing-pause control
 
 src/world/coords.js           grid/screen transforms, tile picking and scene bounds
 src/world/tiles.js            canonical terrain definitions, aliases, variant helper
@@ -234,7 +236,7 @@ A new contributor or coding agent should: read this README, then [PRODUCT_REQUIR
 
 Implemented in Phase 2.8 through `c7050ee`: the productivity dashboard, sidebar navigation, calendar and focus widgets, flower appreciation, CozyQuest visual identity, responsive polish and integration stabilization. Phase 3.1 adds an ephemeral mood check-in.
 
-Not implemented: accounts, cloud sync, friend visits or collaborative worlds, voice input, automatic recurring-task generation, recurrence-aware calendar entries, AI suggestions, analytics, saved mood history, journaling/reflection, breathing/relaxation and other self-care workflows, companion interactions, a shop/spending economy, crafting, object rotation, a full map editor, real-time 3D movement, flower inventory/collection scoring or competitive mechanics. These are possible later stages, not current features.
+Not implemented: accounts, cloud sync, friend visits or collaborative worlds, voice input, automatic recurring-task generation, recurrence-aware calendar entries, AI suggestions, analytics, saved mood history, journaling/reflection and other self-care workflows, companion interactions, a shop/spending economy, crafting, object rotation, a full map editor, real-time 3D movement, flower inventory/collection scoring or competitive mechanics. These are possible later stages, not current features.
 
 ## Git workflow
 

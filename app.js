@@ -16,6 +16,7 @@ const calendar = window.CQ.calendar;
 const focusTimerModule = window.CQ.focusTimer;
 const flowers = window.CQ.flowers;
 const moodCheckinModule = window.CQ.moodCheckin;
+const breathingPauseModule = window.CQ.breathingPause;
 const baseWorldMap = world.createSampleMeadow();
 let worldHandle = null;
 let activeView = 'dashboard';
@@ -68,6 +69,7 @@ const focusTimer = focusTimerModule.createTimer({ now: () => Date.now() });
 let focusInterval = null;
 let focusLabel = 'Pomodoro (25m)';
 let moodCheckinState = moodCheckinModule.createState();
+let breathingPauseState = breathingPauseModule.createState();
 let recentlyCompletedFlowers = new Set();
 
 function newId() {
@@ -179,6 +181,16 @@ function renderMoodCheckin() {
   $('mood-feedback').textContent = selected
     ? 'Thanks for checking in. Take your next step at your own pace.'
     : '';
+}
+
+function renderBreathingPause() {
+  const widget = $('breathing-widget');
+  if (!widget) return;
+  const active = breathingPauseState.active;
+  widget.dataset.state = active ? 'active' : 'idle';
+  $('breathing-toggle').setAttribute('aria-pressed', String(active));
+  $('breathing-toggle').textContent = active ? 'End pause' : 'Start pause';
+  $('breathing-status').textContent = breathingPauseModule.statusMessage(breathingPauseState);
 }
 
 function updateFocusUI(state) {
@@ -930,6 +942,7 @@ function mutateDecoration(action, id) {
 function render() {
   renderStats();
   renderMoodCheckin();
+  renderBreathingPause();
   renderCalendar();
   renderTasks();
   renderBiomeControls();
@@ -1099,6 +1112,10 @@ $('mood-options').addEventListener('click', (event) => {
   renderMoodCheckin();
 });
 
+$('breathing-toggle').addEventListener('click', () => {
+  breathingPauseState = breathingPauseModule.toggle(breathingPauseState);
+  renderBreathingPause();
+});
 $('focus-pomodoro').addEventListener('click', () => {
   stopFocusInterval();
   focusLabel = 'Pomodoro (25m)';
