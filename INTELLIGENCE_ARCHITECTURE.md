@@ -274,6 +274,3 @@ Acceptance checks for every later capability:
 - How should users inspect, reset, export, or delete personalization and future derived data?
 
 Recommended decision order: validate the product promise and one target problem; approve 8.1 data/context boundaries; then ship deterministic analytics before evaluating an LLM. Add a model only if evaluation shows a meaningful advantage over clear deterministic controls.
-
-
-
