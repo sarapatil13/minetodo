@@ -2,7 +2,7 @@
 
 **Verified:** 2026-12-09
 **Phase 3.1 baseline:** c7050ee on main (origin/main)
-**Current branch:** feature/phase-3.1-mood-checkin
+**Current branch:** feature/phase-3.1-mood-checkin (Phase 4.1 local changes pending commit)
 **Scope:** Phases 0–8 from the project handoff, reconciled against the checked-in implementation, tests, Git history, README, PRD, architecture guide, and current AGENTS.md.
 
 Status terms: **Complete** means supported by implementation and regression evidence; **Partially complete** means meaningful pieces exist but the roadmap scope is unfinished; **Not started** means no implementation for that phase’s future scope; **Needs clarification** means requirements or acceptance criteria are not yet defined. “Blocked” is reserved for an external dependency preventing otherwise-defined work.
@@ -15,7 +15,7 @@ Status terms: **Complete** means supported by implementation and regression evid
 | 1 — Task Engine | Complete | CRUD, reward matrix, permanent ledger, validation/migration, transfer and persistence tests are implemented. |
 | 2 — Living World / CozyQuest | Complete | Phases 2.1–2.8 are implemented and covered by world, shell, lifecycle and responsive tests; latest history includes stabilization and documentation commits. |
 | 3 — Self-care and Focus | Partially complete | Focus timer and Self-care task label predate Phase 3. Subphases 3.1 Mood Check-In and 3.2 Guided Breathing Pause are implemented as ephemeral, reward-neutral dashboard tools. Persistent mood history, journaling and recurrence remain gated by data-lifecycle or schema decisions. |
-| 4 — Advanced Task Management | Not started; execution plan defined | Start with schema-neutral task search and combined filtering. Project entities, tags, dependencies, reminders and recurrence require separate data-model and behavior decisions. |
+| 4 — Advanced Task Management | In progress; 4.1 complete |
 | 5 — Game Mechanics and Progression | Partially complete; execution plan defined | Existing progression is complete. Planned work begins with optional non-persistent companion interactions; economy, crafting and world-editor schema changes are gated. |
 | 6 — Social Features | Not started; architecture gated | Identity, consent, access control, data ownership, sync conflicts, hosting and deletion rules must be approved before implementation. |
 | 7 — Production Readiness | Partially complete; execution plan defined | Local validation, recovery, accessibility and hermetic tests exist. Threat-model and local recovery review can proceed; CI provider, deployment, backend and monitoring require architecture/cost approval. |
@@ -35,7 +35,7 @@ Status terms: **Complete** means supported by implementation and regression evid
 
 **Implemented:** browser-run static shell, vanilla HTML/CSS/JavaScript, UMD modules, local-first operation, and dependency-free Node tests.
 **Dependencies:** none.
-**Evidence:** README run instructions and architecture script-order/UMD sections; the current full suite passes: 397 passed, 0 failed, 0 skipped (re-run 2026-12-09).
+**Evidence:** README run instructions and architecture script-order/UMD sections; the current full suite passes: 405 passed, 0 failed, 0 skipped after Phase 4.1 (2026-12-09).
 **Acceptance:** the existing app runs from the documented static entry point; source remains compatible with the project’s no-build constraints.
 
 ### Phase 1 — Task Engine — Complete
@@ -65,9 +65,9 @@ Status terms: **Complete** means supported by implementation and regression evid
 
 **Verification limitation:** manual browser checks remain unavailable because the browser policy rejects local file URLs and disallows alternate routes. Automated checks do not prove visual rendering.
 
-### Phase 4 — Advanced Task Management — Not started; execution plan defined
+### Phase 4 — Advanced Task Management — In progress; 4.1 complete
 
-**4.1 — Task Search — Planned next:** add accessible, in-memory title search combined with current status/date filters. Clear restores the full filtered list; preserve ordering and task schema. Acceptance: case-insensitive partial matching, correct combined filters, clear/empty states, keyboard use, no storage and focused/full tests.
+**4.1 — Task Search — Complete:** accessible in-memory title search combines case-insensitive partial matching with status and local-date filters. Clear restores the current status/date-filtered list; ordering and task schema are unchanged. Evidence: `src/taskSearch.js`, `app.js`, `index.html`, `styles.css`, `tests/task-search.test.js`; focused search/calendar suites pass (15 tests) and the full suite passes (405 passed, 0 failed, 0 skipped) on 2026-12-09. Manual browser verification remains unavailable under the local-file browser policy.
 **4.2 — Project Grouping — Planned, schema gated:** define project identity, naming, membership, deletion/archival and transfer. Acceptance: create, rename, filter and archive projects without losing task or reward history. Requires schema migration and approval.
 **4.3 — Task Organization — Planned, schema gated:** evaluate sections/tags after project grouping; specify ordering, uniqueness, filtering and backup compatibility. Acceptance: metadata validates/imports without changing reward invariants.
 **4.4 — Scheduling and Reminders — Planned, behavior gated:** clarify due-date meaning, local timezone, overdue display, notification consent and permission fallback. No notifications or recurrence until approved. Acceptance: scheduled tasks display consistently and never silently generate duplicates.
@@ -112,7 +112,7 @@ Status terms: **Complete** means supported by implementation and regression evid
 
 ## Autonomous milestone dependency plan
 
-The user mandate authorizes detailed subphase design and implementation. Schema-neutral, local and reversible milestones may proceed. Privacy, external-service, cost and invariant gates remain approval requirements. The next milestone after Phase 3.2 is 4.1 Task Search; independent work may proceed while data-lifecycle decisions are pending.
+The user mandate authorizes detailed subphase design and implementation. Schema-neutral, local and reversible milestones may proceed. Privacy, external-service, cost and invariant gates remain approval requirements. Phase 4.1 Task Search is complete. The next independent milestone is 5.1 Companion Interactions; continue while data-lifecycle decisions are pending.
 ## Cross-phase constraints
 
 - Preserve productivity-first use and keep CozyQuest optional.
@@ -134,5 +134,5 @@ The user mandate authorizes detailed subphase design and implementation. Schema-
 ## Suggested execution order
 
 1. Complete browser/device verification for Phase 3.1 and 3.2 when an allowed surface is available; automated suite validation is complete.
-2. Continue with schema-neutral Phase 4.1 Task Search while mood-history and journal lifecycle decisions remain pending.
+2. Continue with reward-neutral Phase 5.1 Companion Interactions while mood-history and journal lifecycle decisions remain pending.
 3. Keep Phase 3.3/3.4, recurrence, social, production hosting and AI data use behind their documented approval gates.

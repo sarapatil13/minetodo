@@ -13,13 +13,13 @@
 
 ## Current verified state
 
-- Phase 3.1 Mood Check-In is committed locally as 55a2137 on branch feature/phase-3.1-mood-checkin, created from main at c7050ee. The Phase 3.1 validation record is committed as b81356b.
+- Phase 3.1 Mood Check-In is committed locally as 55a2137 on branch feature/phase-3.1-mood-checkin, created from main at c7050ee. Phase 3.2 is committed locally as ef4131a. Phase 4.1 Task Search is implemented and awaiting local commit.
 - The check-in offers five labels. The current selection is in page memory only and clears on reload; no free text, saved history, analytics, reward or backup changes are included.
 - Persistent mood history and its retention, deletion, export and data-ownership behavior remain a product/privacy decision.
 - Existing untracked AGENTS.md was preserved and excluded from staging.
 - Codex CLI 0.174.0-alpha.17 launches, but its command runner reported: Failed to create unified exec process: app runtime provisioning service is unavailable; refusing helper fallback. Desktop shell access through reviewed elevated calls works. No permissions or saved configuration were changed.
-- Phase 3.1 tests: focused 6 and full 391 passed. Phase 3.2 tests: focused 6 and full 397 passed on 2026-12-09. Manual browser verification remains blocked by policy.
+- Phase 3.1 tests: focused 6 and full 391 passed. Phase 3.2 tests: focused 6 and full 397 passed. Phase 4.1 tests: focused 15 and full 405 passed on 2026-12-09; app syntax and diff whitespace checks pass. Manual browser verification remains blocked by policy.
 
-## Next action after Phase 3.2
+## Next action after Phase 4.1
 
-Proceed with Phase 4.1 Task Search as a schema-neutral, in-memory improvement. Continue the remaining roadmap autonomously while keeping mood history, journaling, recurrence, external infrastructure and AI data processing behind their documented approval gates. Revisit browser verification only when an allowed surface can open the local app without bypassing policy.
+Proceed with Phase 5.1 Companion Interactions as a reward-neutral, non-persistent improvement. Continue the remaining roadmap autonomously while keeping mood history, journaling, recurrence, external infrastructure and AI data processing behind their documented approval gates. Revisit browser verification only when an allowed surface can open the local app without bypassing policy.

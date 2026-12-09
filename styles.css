@@ -2461,3 +2461,41 @@ legend {
     animation: none;
   }
 }
+
+/* Phase 4.1: in-memory task title search. */
+.task-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 220px;
+  max-width: 420px;
+}
+
+.task-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid var(--line, #d9dfd2);
+  border-radius: 9px;
+  background: var(--paper, #fff);
+  color: var(--ink, #39463a);
+  font: inherit;
+}
+
+.task-search input:focus-visible {
+  outline: 3px solid #b7d1ad;
+  outline-offset: 2px;
+}
+
+.task-search-clear {
+  min-height: 36px;
+  padding: 6px 10px;
+}
+
+@media (max-width: 440px) {
+  .task-search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}

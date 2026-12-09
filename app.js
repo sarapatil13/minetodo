@@ -17,6 +17,7 @@ const focusTimerModule = window.CQ.focusTimer;
 const flowers = window.CQ.flowers;
 const moodCheckinModule = window.CQ.moodCheckin;
 const breathingPauseModule = window.CQ.breathingPause;
+const taskSearchModule = window.CQ.taskSearch;
 const baseWorldMap = world.createSampleMeadow();
 let worldHandle = null;
 let activeView = 'dashboard';
@@ -58,6 +59,7 @@ if (loadedWorld.issues.length) console.warn('CozyQuest world state issues:', loa
 let state = loaded.state;
 savedWorldState = loadedWorld.state;
 let activeFilter = 'all';
+let taskSearchQuery = '';
 let editingId = null;
 let toastTimer;
 
@@ -766,37 +768,40 @@ function flowerMarkup(task, bloomingIds) {
 }
 
 function visibleTasks() {
-  const dated = selectedDateKey
-    ? state.tasks.filter((t) => t.date === selectedDateKey)
-    : state.tasks;
-  return dated.filter((t) => activeFilter === 'all' || (activeFilter === 'open' ? !t.done : t.done));
+  return taskSearchModule.filterTasks(state.tasks, {
+    date: selectedDateKey,
+    status: activeFilter,
+    query: taskSearchQuery
+  });
 }
-
 function renderTasks() {
   const list = $('task-list');
   const tasks = visibleTasks();
+  const hasSearchQuery = Boolean(taskSearchModule.normalizeQuery(taskSearchQuery));
+  $('task-search-clear').hidden = !hasSearchQuery;
   const bloomingIds = takeRecentCompletions();
   $('task-count').textContent = `${tasks.length} task${tasks.length === 1 ? '' : 's'}`;
 
   if (!tasks.length) {
-    const title = selectedDateKey
-      ? 'No tasks scheduled for this date.'
-      : activeFilter === 'done'
-        ? 'Your completed tasks will bloom here.'
-        : 'Your adventure starts with one small step.';
-    const copy = selectedDateKey
-      ? 'Clear the date filter to see every task.'
-      : activeFilter === 'done'
-        ? 'Complete a task to see your progress.'
-        : 'Add a task to earn your first rewards.';
-    list.innerHTML =
-      `<div class="empty-state"><div>` +
-      `${activeFilter === 'done' && !selectedDateKey ? '🌼' : '🌷'}</div>` +
-      `<b>${title}</b><p>${copy}</p>` +
-      `</div>`;
+    const title = hasSearchQuery
+      ? 'No task titles match these filters.'
+      : selectedDateKey
+        ? 'No tasks scheduled for this date.'
+        : activeFilter === 'done'
+          ? 'Your completed tasks will bloom here.'
+          : 'Your adventure starts with one small step.';
+    const copy = hasSearchQuery
+      ? 'Try another title or clear the search.'
+      : selectedDateKey
+        ? 'Clear the date filter to see every task.'
+        : activeFilter === 'done'
+          ? 'Complete a task to see your progress.'
+          : 'Add a task to earn your first rewards.';
+    list.innerHTML = '<div class="empty-state"><div>' +
+      (activeFilter === 'done' && !selectedDateKey && !hasSearchQuery ? '🌼' : '🌷') +
+      '</div><b>' + title + '</b><p>' + copy + '</p></div>';
     return;
   }
-
   list.innerHTML = tasks.map((t) => {
     const reward = rules.rewardFor(t.priority);
     const modifiers = priorityModifiers(t.priority);
@@ -1093,6 +1098,17 @@ document.querySelectorAll('.filter').forEach((btn) => btn.addEventListener('clic
   renderTasks();
 }));
 
+$('task-search').addEventListener('input', (event) => {
+  taskSearchQuery = event.target.value;
+  renderTasks();
+});
+
+$('task-search-clear').addEventListener('click', () => {
+  taskSearchQuery = '';
+  $('task-search').value = '';
+  renderTasks();
+  $('task-search').focus();
+});
 $('calendar-prev').addEventListener('click', () => shiftCalendarMonth(-1));
 $('calendar-next').addEventListener('click', () => shiftCalendarMonth(1));
 $('calendar-grid').addEventListener('click', (e) => {

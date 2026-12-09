@@ -62,6 +62,7 @@ src/focusTimer.js
 src/flowers.js
 src/moodCheckin.js
 src/breathingPause.js
+src/taskSearch.js
 app.js
 ```
 
@@ -71,7 +72,7 @@ Important order constraints:
 - `src/world/content.js` loads before the public world adapter.
 - `src/worldState.js` loads before `src/world/decorations.js`, `src/stateCommit.js` and `app.js`.
 - `src/progressionConfig.js` loads before world progression and `app.js`.
-- Calendar, focus timer, flowers, mood check-in and breathing-pause scripts load before app.js.
+- Calendar, focus timer, flowers, mood check-in, breathing-pause and task-search scripts load before app.js.
 - `src/transfer.js` is loaded before `src/worldState.js` on purpose: it resolves the world validator lazily at export/import time instead of at script evaluation time.
 - `app.js` is always last.
 
@@ -93,6 +94,7 @@ A test in `tests/app-shell.test.js` checks that every script is loaded exactly o
 | `src/flowers.js` | Pure deterministic decorative flower assignment |
 | `src/moodCheckin.js` | Pure in-memory mood choice state; no storage or side effects |
 | `src/breathingPause.js` | Pure in-memory start/stop state and user-facing status copy |
+| `src/taskSearch.js` | Pure title-query normalization and ordered composition with status/date filters |
 
 ### Persistence and world orchestration
 
@@ -256,10 +258,14 @@ Render discipline in `app.js`:
 
 - `render()` calls `renderStats()`, `renderMoodCheckin()`, `renderBreathingPause()`, `renderCalendar()`, `renderTasks()`, `renderBiomeControls()` and `renderDecorationControls()`.
 - Calendar selection calls only `renderCalendar()` and `renderTasks()`.
-- The focus interval calls only `updateFocusUI()`; it never calls `render()` or rebuilds the task list.
+- The focus interval calls only `updateFocusUI()`; it never calls `render()` or rebuilds the task list. Search input and clear also update only the task list.
 - Bloom IDs are consumed by the next renderTasks(), so unrelated renders do not replay animations.
 - Mood selection is in-memory UI state. The mood module has no DOM, storage, timer or listener access; the app updates only the mood widget when a choice changes.
 - The breathing pause is also page-only. Its pure module manages toggle state; CSS supplies the optional cue, with reduced motion disabling it. It shares no JavaScript timer with the focus widget.
+
+### Phase 4.1 Task Search
+
+`src/taskSearch.js` normalizes a title query and filters tasks without mutation, storage, timers or DOM access. `app.js` composes the query with the selected local date and status, preserving task order; query state remains in page memory. The clear control resets the query and restores the status/date-filtered list. Search input updates only the task list, and a no-match empty state offers clear/retry guidance.
 
 ### Phase 3.1 Mood Check-In
 

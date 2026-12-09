@@ -28,7 +28,7 @@ Phase 2.8 is complete; the current main baseline is `c7050ee`.
 
 - A **dashboard** as the default landing view, with a welcome section, today's scheduled-task progress, a lifetime completed-step count, XP/points, level progress and resource totals.
 - **Sidebar navigation** with Dashboard, My Tasks, Calendar, Focus and CozyQuest entries. Dashboard, My Tasks, Calendar and Focus are focus targets inside the dashboard view; CozyQuest swaps to the world view.
-- **Task management:** add, edit, complete, reopen and delete tasks, with All / To do / Completed filters.
+- **Task management:** add, edit, complete, reopen and delete tasks, with title search composed with All / To do / Completed and calendar-date filters.
 - **Task types:** Quick task, Daily habit, Recurring task, Project and Self-care. These are descriptive labels only; automatic recurrence is **not** implemented.
 - **Priority** has three independent parts: a Low / Medium / High effort tier, an Urgent flag and an Important flag. Together they select one of 12 fixed reward outcomes.
 - **Optional local dates** in `YYYY-MM-DD` form, used by the calendar and daily progress display.
@@ -170,6 +170,7 @@ src/focusTimer.js             pure timestamp-based Pomodoro/custom timer state
 src/flowers.js                pure deterministic decorative flower assignment
 src/moodCheckin.js             pure ephemeral mood selection state
 src/breathingPause.js          pure ephemeral breathing-pause control
+src/taskSearch.js              pure in-memory title search and filter composition
 
 src/world/coords.js           grid/screen transforms, tile picking and scene bounds
 src/world/tiles.js            canonical terrain definitions, aliases, variant helper

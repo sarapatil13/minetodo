@@ -43,8 +43,10 @@ test('calendar selection filters the existing task list and can be cleared', () 
   assert.match(app, /const month = calendar\.buildMonth/);
   const visible = app.match(/function visibleTasks\(\) \{[\s\S]*?\n\}/);
   assert.ok(visible, 'visibleTasks is missing');
-  assert.match(visible[0], /state\.tasks\.filter\(\(t\) => t\.date === selectedDateKey\)/);
-  assert.match(visible[0], /activeFilter === 'all'/);
+  assert.match(visible[0], /taskSearchModule\.filterTasks/);
+  assert.match(visible[0], /date: selectedDateKey/);
+  assert.match(visible[0], /status: activeFilter/);
+  assert.match(visible[0], /query: taskSearchQuery/);
 
   const select = app.match(/function selectCalendarDate\([\s\S]*?\n\}/);
   assert.ok(select, 'selectCalendarDate is missing');

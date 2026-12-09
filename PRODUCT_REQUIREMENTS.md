@@ -1,6 +1,6 @@
 # Minetodo and CozyQuest — Product Requirements Document
 
-**Status:** Phase 2.8 baseline `c7050ee`; Phase 3.1 Mood Check-In implemented
+**Status:** Phase 4.1 Task Search implemented; Phases 3.1 and 3.2 self-care tools implemented
 **Product direction:** Cozy, game-inspired productivity and self-care companion
 **Platform:** Responsive, local-first web app; no backend required
 
@@ -34,13 +34,20 @@ This remains a product hypothesis. It should be validated with conversations abo
 - Create, view, edit, complete, reopen and delete tasks.
 - Task types: Quick task, Daily habit, Recurring task, Project and Self-care.
 - Priority: Low / Medium / High effort tier plus independent Urgent and Important flags.
-- All / To do / Completed filters, with optional calendar-date filtering.
+- All / To do / Completed filters, optional calendar-date filtering and accessible in-memory title search. Search composes with active filters and is cleared independently of saved task data.
 - Monthly task calendar with month navigation, today and task-date markers, quick add and a clear-filter control.
 - Pomodoro and custom focus timers with in-widget feedback.
 - Mood check-in with five nonjudgmental choices, held in page memory only.
 - Optional breathing pause with a CSS visual cue, user-controlled start/stop and no stored session data.
 - Decorative flowers beside completed task titles.
 - JSON export/import, local backup keys and recovery handling.
+
+### Task title search (Phase 4.1)
+
+- Search matches partial task titles without case sensitivity and trims surrounding query whitespace.
+- Search combines with the current status and calendar-date filters while preserving task order.
+- A clear control resets only the query; an empty state appears when no titles match.
+- Query state exists only in page memory. It is not stored, exported, backed up or added to the task schema.
 
 ### Optional CozyQuest
 
