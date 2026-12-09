@@ -19,7 +19,7 @@ Status terms: **Complete** means supported by implementation and regression evid
 | 5 — Game Mechanics and Progression | Partially complete; 5.1–5.2 complete | Existing progression remains intact; companion greeting and schema-neutral placement preview shipped. Economy and crafting remain gated. |
 | 6 — Social Features | Not started; architecture gated | Identity, consent, access control, data ownership, sync conflicts, hosting and deletion rules must be approved before implementation. |
 | 7 — Production Readiness | Partially complete; 7.1 complete | Local recovery/security review documented and two local hardening issues fixed. CI provider, deployment, backend and monitoring require architecture/cost approval. |
-| 8 — Intelligence and AI | Not started; privacy and service gated | First propose consent-aware local insights and deterministic planning. Mood/task-history use, remote inference, external APIs and operating cost require explicit review. |
+| 8 — Minetodo Intelligence | Architecture proposed; implementation not started | Shared local-first context, deterministic analytics/recommendations, scheduling, optional assistant, wellbeing and CozyQuest integration are specified in INTELLIGENCE_ARCHITECTURE.md. Data lifecycle, domain persistence and model/provider use remain gated. |
 
 ## Subphase inventory
 
@@ -27,7 +27,7 @@ Status terms: **Complete** means supported by implementation and regression evid
 - Phase 2: 2.1 isometric rendering, 2.2 world grid/tiles, 2.3 camera/navigation, 2.4 object inspection, 2.5 XP progression, 2.6 persistence, 2.7 decorations/biomes, and 2.8 dashboard/integration are complete.
 - Phase 3: 3.1 Mood Check-In and 3.2 Guided Breathing Pause are complete. 3.3 mood history, 3.4 journaling and 3.5 recurrence are planned but have data-lifecycle or schema approval gates.
 - Phases 4–7: subphases and acceptance criteria are defined below. Schema, infrastructure, identity and cost decisions remain gated where noted.
-- Phase 8: 8.1 consent/data boundary, 8.2 local insights, 8.3 duration/workload estimates, 8.4 recommendations, 8.5 natural-language task entry, 8.6 intelligent scheduling and 8.7 adaptive companion are planned; see the detailed section below for acceptance and approval gates.
+- Phase 8 is reframed as the shared Minetodo Intelligence layer. The proposal, dependency graph, context/data flows, privacy model, technology evaluation and phased roadmap are in INTELLIGENCE_ARCHITECTURE.md. Implementation has not started.
 
 ## Phase detail
 
@@ -99,16 +99,9 @@ Status terms: **Complete** means supported by implementation and regression evid
 **7.5 — Release Operations:** define versioning, monitoring, incident response, support and data deletion before production deployment.
 **Acceptance:** tests are reproducible; recovery behavior is documented and verified; no external service, credential or cost is introduced without approval.
 
-### Phase 8 — Intelligence and AI — Not started; privacy and service gated
+### Phase 8 — Minetodo Intelligence — Architecture proposed; implementation not started
 
-**8.1 — Consent and Data Boundary:** specify opt-in, minimization, retention and local versus remote processing before analysis features.
-**8.2 — Local Insights:** deterministic task/workload summaries; no mood inference, external transmission or persisted analytics without approval.
-**8.3 — Duration Estimation and Workload Forecasting:** explainable estimates with user override; define inputs, uncertainty and retention before using personal history.
-**8.4 — Recommendations and Planning:** suggestions remain optional and never edit tasks/schedules without confirmation.
-**8.5 — Natural-Language Task Entry:** compare local constrained parsing with remote model APIs; external API, cost, privacy and failure behavior require approval.
-**8.6 — Intelligent Scheduling:** preserve user control; approve automatic rescheduling, notifications or recurrence before implementing.
-**8.7 — Adaptive Companion:** optional cosmetic adaptation only after approval of data use and retention.
-**Acceptance:** outputs are explainable, optional, uncertainty-aware and consent-controlled; app remains usable offline; no paid API or personal-data transmission without approval.
+The architecture is specified in [INTELLIGENCE_ARCHITECTURE.md](INTELLIGENCE_ARCHITECTURE.md), including shared context, deterministic analytics and recommendations, assistant/tool orchestration, intelligent scheduling, wellbeing safeguards, CozyQuest integration, privacy, technology evaluation and a dependency-gated roadmap. No model, AI API, new storage schema or runtime intelligence feature is implemented by the proposal.
 
 ## Autonomous milestone dependency plan
 
