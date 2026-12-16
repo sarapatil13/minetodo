@@ -101,7 +101,7 @@ Status terms: **Complete** means supported by implementation and regression evid
 
 ### Phase 8 — Minetodo Intelligence — Architecture proposed; implementation not started
 
-The architecture is specified in [INTELLIGENCE_ARCHITECTURE.md](INTELLIGENCE_ARCHITECTURE.md), including shared context, deterministic analytics and recommendations, assistant/tool orchestration, intelligent scheduling, wellbeing safeguards, CozyQuest integration, privacy, technology evaluation and a dependency-gated roadmap. No model, AI API, new storage schema or runtime intelligence feature is implemented by the proposal.
+The architecture is specified in [INTELLIGENCE_ARCHITECTURE.md](INTELLIGENCE_ARCHITECTURE.md), including shared context, deterministic analytics and recommendations, assistant/tool orchestration, intelligent scheduling, wellbeing safeguards, CozyQuest integration, privacy, technology evaluation and a dependency-gated roadmap. The decision register and Phase 8.1 implementation contract are in [INTELLIGENCE_PHASE_8_1.md](INTELLIGENCE_PHASE_8_1.md). Phase 8.1 is specified but not implemented. No model, AI API, new storage schema or runtime intelligence feature is implemented by these documents.
 
 ## Autonomous milestone dependency plan
 

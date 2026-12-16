@@ -76,6 +76,7 @@ flowchart LR
 Initial deterministic capabilities:
 
 - Task counts by explicit date/status, overdue and undated totals, and completion summaries over a user-selected range.
+- Current task records are a snapshot and have no completion timestamp. Current-state counts are available; completion summaries/rates by historical period require an explicitly approved event/history schema. Never substitute task creation date, due date, or reward-claim time for completion time.
 - Workload totals by day/week from dates the user entered; no guessed due dates.
 - Calendar capacity comparisons only after the user defines available time. Do not assume eight-hour workdays or infer working hours.
 - Focus-duration summaries only after session history and task association are explicitly designed. Today’s timer state alone is not a completed session.
